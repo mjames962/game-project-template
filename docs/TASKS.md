@@ -19,6 +19,8 @@ This register owns task status and verification. Use stable IDs such as `GAME-00
 
 - [ ] A playthrough using the normal game entry point meets the linked milestone's completion criteria.
 
+**How to verify** — From the normal game entry point, play through the core loop and check each milestone criterion. Add the exact launch and feature verification steps once the toolchain is chosen.
+
 **Verification** — Pending.
 
 **Blockers** — None recorded.
@@ -40,7 +42,11 @@ Copy this block. Use criteria that someone can check through a test, a playthrou
 
 - [ ] Observable outcome.
 
-**Verification** — Record commands or procedures, results, and any criteria still pending.
+**How to verify** — List feature-specific commands or manual steps with the behavior they check. Link to shared commands or existing procedures where applicable.
+
+**Verification** — Record the commands or procedures used, their outcomes and any criteria still pending.
 
 **Blockers** — Record what is blocked and what would unblock it.
+
+**Handoff** — Keep the [handoff block](../AGENTS.md#handoff) current during longer tasks and when passing unfinished work to another agent or session.
 ```
