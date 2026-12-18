@@ -2,6 +2,8 @@
 
 Works with the [roadmap](ROADMAP.md) and [task register](TASKS.md). This document owns intended player-facing behavior. Use _Open_ for design questions that still need a decision.
 
+Use **Current build** for playable behavior and **Planned** for agreed design that still needs implementation. Place the labels next to the rules they describe when a section mixes both. Keep setup for players, control bindings and walkthroughs in the player guide. Link to decision records for the reasoning behind lasting choices.
+
 ## Project overview
 
 - **Working title** — _To fill in_

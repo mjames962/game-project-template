@@ -2,6 +2,8 @@
 
 Use the roadmap to define milestone order and completion outcomes. The [game design](GAME_DESIGN.md) defines intended behavior. The [task register](TASKS.md) tracks work and verification.
 
+When part of a milestone is playable, add a **Current build** note that links to its verification and calls out remaining criteria. Keep the completion criteria as the target for the milestone.
+
 ## M01 · First playable core loop
 
 **Outcome** — A player can complete one pass through the game's main experience.
