@@ -13,3 +13,7 @@ A starter documentation set for planning, building, and reviewing a game in a sh
 5. Commit the customized documentation in the new game's repository. Use the [decision record template](docs/decisions/TEMPLATE.md) when a lasting choice needs its reasoning recorded.
 
 Keep this project as the reusable master copy. Record each game's design, tasks, and verification in that game's own repository.
+
+## License
+
+The template files are available under the [MIT License](LICENSE), except for the repository icon (`assets/icon.svg`). Keep the MIT copyright and license notices with copies or substantial portions of the template. Choose the license for your own game code and assets separately.
