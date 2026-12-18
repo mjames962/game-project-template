@@ -29,6 +29,17 @@ For game work with independent assignments, delegate by default and run assignme
 5. Update the design alongside any change to intended behavior. Use **Current build** and **Planned** labels in design sections that mix the two. Keep play instructions in the player guide and record the rationale for lasting choices in decision records.
 6. Mark the task done once its acceptance criteria are verified. Include the relevant documentation updates with the implementation when committing or opening a pull request.
 
+## Code quality and performance
+
+- Prefer simple, readable implementations with clear responsibilities and data ownership. Reuse existing code where it fits, and structure changes so foreseeable growth or new features can be handled without rewriting unrelated systems. Add abstractions when they solve a concrete need.
+- Consider how work grows with player count, world size, or content volume. Pay particular attention to per-frame work, physics, and network updates. Measure suspected bottlenecks under representative conditions when practical, and verify that significant optimizations preserve expected behavior.
+
+## Third-party tools and assets
+
+- Before using a third-party tool, dependency, or asset, check the applicable terms from the publisher or rights holder. Check the version and source you are using, and confirm the terms cover the intended use. Include fonts, audio, reference material, and assets made or modified with external tools. Check terms for the tool, input assets, and generated output where they apply.
+- Record the source, version or asset identifier, license or terms, permitted use, and any restrictions in the task or a linked third-party notice. Preserve required license texts and attribution. Satisfy applicable obligations for modifications, source availability, and redistribution when sharing source or packaging builds.
+- Before committing third-party material, including to a private repository, or sharing it in a build, confirm that the intended recipients and distribution are permitted. If terms are missing or unclear, pause the affected use or sharing and ask the user to clarify. Use a confirmed alternative where the task allows it.
+
 ## Handoff
 
 For longer tasks, start this block in the task record once the approach and next step are clear. Refresh it after meaningful implementation progress, when verification produces results, and when a blocker or decision changes the next step. Save the current state before starting a long-running check or waiting on a dependency, and refresh it before passing unfinished work to another agent or session. Keep one current block so work can resume even if the session stops unexpectedly.
