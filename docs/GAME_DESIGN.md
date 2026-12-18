@@ -10,6 +10,8 @@ Use **Current build** for playable behavior and **Planned** for agreed design th
 - **Player experience** — _Describe what players do and what makes it worth playing._
 - **Audience and play context** — _Describe who is playing, where, and for how long._
 - **Platforms and input** — _List supported platforms and control methods when known._
+- **Localization** — Plan for multiple languages. _Record the source and fallback languages, confirmed release languages, and which content will be translated._
+- **Storefront** — Steam by default. _Record the developer's alternate choice here if applicable._
 
 ## Core loop
 

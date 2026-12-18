@@ -27,18 +27,58 @@ For game work with independent assignments, delegate by default and run assignme
 3. Implement within the task's scope, or review the implementation against the same criteria. Check the behavior through the normal player or developer workflow where practical.
 4. Record the checks and outcomes in the task when updating project files. Record unverified criteria and their blockers. A read-only review reports this evidence in its findings.
 5. Update the design alongside any change to intended behavior. Use **Current build** and **Planned** labels in design sections that mix the two. Keep play instructions in the player guide and record the rationale for lasting choices in decision records.
-6. Mark the task done once its acceptance criteria are verified. Include the relevant documentation updates with the implementation when committing or opening a pull request.
+6. Mark the task done once its acceptance criteria are verified. Publish player-facing docs with the implementation they describe. For a docs-only commit or pull request, verify descriptions of playable behavior and commands against the destination branch and what the change will include.
 
 ## Code quality and performance
 
 - Prefer simple, readable implementations with clear responsibilities and data ownership. Reuse existing code where it fits, and structure changes so foreseeable growth or new features can be handled without rewriting unrelated systems. Add abstractions when they solve a concrete need.
 - Consider how work grows with player count, world size, or content volume. Pay particular attention to per-frame work, physics, and network updates. Measure suspected bottlenecks under representative conditions when practical, and verify that significant optimizations preserve expected behavior.
 
+## Localization
+
+- Plan for multiple languages by default, even if early builds use one language. Record the source language, fallback, and any confirmed release languages in the [game design](docs/GAME_DESIGN.md#project-overview). The developer decides which languages to ship.
+- Put player-facing text in the engine's localization resources using stable keys. Give translators complete messages and clear placeholders. Use locale-aware formatting and plural rules where applicable. Keep translated text separate from gameplay identifiers, saved data keys, and network fields.
+- Allow layouts to wrap and expand. Check font coverage, character shaping, and text direction for the intended languages. Keep text in artwork and video editable or provide a way to replace or subtitle it.
+- When changing player-facing UI, check for missing translations and clipped text using a secondary locale or pseudolocalization where practical. Before release, verify that advertised languages are available and usable in the build.
+
 ## Third-party tools and assets
 
 - Before using a third-party tool, dependency, or asset, check the applicable terms from the publisher or rights holder. Check the version and source you are using, and confirm the terms cover the intended use. Include fonts, audio, reference material, and assets made or modified with external tools. Check terms for the tool, input assets, and generated output where they apply.
 - Record the source, version or asset identifier, license or terms, permitted use, and any restrictions in the task or a linked third-party notice. Preserve required license texts and attribution. Satisfy applicable obligations for modifications, source availability, and redistribution when sharing source or packaging builds.
 - Before committing third-party material, including to a private repository, or sharing it in a build, confirm that the intended recipients and distribution are permitted. If terms are missing or unclear, pause the affected use or sharing and ask the user to clarify. Use a confirmed alternative where the task allows it.
+
+## Security and personal data
+
+- Treat user and playtester data as confidential. Access and use only what is needed for the authorized task, restrict who can see it, and retain it only as long as needed for that purpose. Use synthetic data for tests and examples where practical.
+- Before committing, pushing, or sharing files, check the staged changes or deliverable and confirm the destination and who can access it. Review logs, screenshots, recordings, test fixtures, and builds for personal data and secrets. Keep credentials and unauthorized personal data out of repositories, including private ones. Use the approved secret-entry mechanism or an existing credential helper for credentials.
+- If you are unsure how to handle personal data, consult the [EU General Data Protection Regulation (GDPR)](https://eur-lex.europa.eu/legal-content/ENG/ALL/?uri=celex%3A32016R0679) and the [European Commission's GDPR guidance](https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/principles-gdpr_en). If the permitted purpose, access, sharing, or retention remains unclear, pause that part of the task and ask the user to clarify.
+- If personal data or credentials may have been exposed, pause further sharing and promptly alert the user. Report what category of data was involved and where it appeared without reproducing the sensitive contents.
+
+## Steam development and release
+
+- Steam is the default target storefront. The developer can choose a different storefront or distribution method. Record that choice in the [game design](docs/GAME_DESIGN.md#project-overview), update the [release verification task](docs/TASKS.md#game-002--verify-storefront-release-readiness), and follow the chosen platform's current requirements.
+- For a Steam-targeted game, consult the [Steamworks API overview](https://partner.steamgames.com/doc/sdk/api) when a feature could use Steam services. Assess the fit against the agreed design and record meaningful integration decisions in the owning task or decision record. Confirm design changes with the developer before adding a Steam dependency or changing the player experience.
+- Check the current Valve terms that apply to the work. Review the project's Steam Distribution Agreement and applicable partner and SDK terms for publishing and integration. Check the [Steam Subscriber Agreement](https://store.steampowered.com/subscriber_agreement/) for player-facing Steam interactions and the [Steam Web API Terms of Use](https://steamcommunity.com/dev/apiterms) if using that API. Ask the developer for access or clarification when terms are unavailable or unclear. Leave agreement acceptance to the authorized publisher.
+- For Steam release work, use Valve's current [store presence and build review checklist](https://partner.steamgames.com/doc/store/review_process) and record results and open items in the release verification task.
+
+## AI content and storefront disclosure
+
+- Record AI contributions in the owning task or a linked asset record as the work happens. Identify the asset or feature, tool and model or version where known, how AI contributed, relevant input sources and usage terms, and whether the output is local-only, intended for the release or store materials, or generated during play.
+- Verify disclosures against the actual release candidate and store materials using the chosen storefront's current official policy. If the developer changes storefronts, update the release verification task and reassess the recorded uses against the new storefront's policy. Recheck disclosures when the release content changes. Leave submission to the authorized publisher.
+- For Steam, follow the [Steamworks Content Survey](https://partner.steamgames.com/doc/gettingstarted/contentsurvey). Disclose pre-generated AI-assisted content that ships and is consumed by players. Disclose live AI generation and describe the safeguards against illegal output. Track internal-only uses separately so the publisher can distinguish development tooling from content players encounter. Apply the project's licensing and personal data rules to both.
+
+## Software access and approvals
+
+- Use software on the developer's machine only for authorized development work on this project. The documented project toolchain may be used for its stated project purposes. Leave unrelated applications, services, accounts, and data alone.
+- Ask the developer for permission before accessing or using any software outside the project toolchain, even if it would help with the task. State which software you need, why you need it, and what it would access or change. Wait for explicit approval before using it. Installation or availability alone does not grant permission.
+- Record each explicit approval below with the software name, permitted use, access scope, approval date, and any time limit. A one-time approval applies only to the named task. Ask again for a new use outside the recorded scope or after approval expires. Mark expired or revoked entries accordingly.
+
+### Developer-approved additional software
+
+No additional software approvals are currently recorded.
+
+| Software | Approved purpose and access scope | Approved by and date | Duration or status |
+| --- | --- | --- | --- |
 
 ## Handoff
 

@@ -25,6 +25,26 @@ This register owns task status and verification. Use stable IDs such as `GAME-00
 
 **Blockers** — None recorded.
 
+## GAME-002 · Verify storefront release readiness
+
+- **Status** — Planned
+- **Dependencies** — A release candidate and access from the authorized publisher.
+
+The criteria below apply to the template's default Steam storefront. If the developer chooses another distribution method, update the criteria to reflect its agreements, packaging, distribution tests, and review process.
+
+**Acceptance criteria**
+
+- [ ] Record the applicable Valve agreements and requirements reviewed with the publisher, including terms for any Steam APIs and redistributables the candidate uses. Record and resolve any open items.
+- [ ] Verify store claims, disclosures and supported features against the actual candidate and Valve's current [review checklist](https://partner.steamgames.com/doc/store/review_process).
+- [ ] Verify that each language advertised on the storefront is available and usable in the candidate. Check the [localization guidance](../AGENTS.md#localization) for text, layouts, and fallback behavior.
+- [ ] Reconcile the [AI provenance records](../AGENTS.md#ai-content-and-storefront-disclosure) with the release candidate and store materials. Have the publisher verify the required disclosures against the chosen storefront's current policy. For Steam, check the [Content Survey](https://partner.steamgames.com/doc/gettingstarted/contentsurvey), including shipped pre-generated content and any live generation and its safeguards.
+- [ ] Install the candidate through Steam on a clean test system. Launch it from the Steam library and exercise each advertised mode and integrated Steam feature. Record the build and results.
+- [ ] Record Valve's store page and build review outcomes and resolve any findings before release.
+
+**How to verify** — Use the [Steam development and release instructions](../AGENTS.md#steam-development-and-release), then follow the current storefront's review checklist and record the results against the criteria above.
+
+**Verification** — Pending an authorized release candidate.
+
 ## Adding a task
 
 Copy this block. Use criteria that someone can check through a test, a playthrough, or inspection of the deliverable.

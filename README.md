@@ -8,7 +8,7 @@ A starter documentation set for planning, building, and reviewing a game in a sh
 
 1. Create a new project in T3 Code for the game.
 2. Copy [AGENTS.md](AGENTS.md) and the [docs](docs) directory into the new project's root, keeping the folder structure.
-3. Fill in the [game design](docs/GAME_DESIGN.md), label current and planned behavior, and add baseline setup, play, test, and build commands to [AGENTS.md](AGENTS.md). Use the new game's README or player guide for play instructions.
+3. Fill in the [game design](docs/GAME_DESIGN.md), label current and planned behavior, and add baseline setup, play, test, and build commands to [AGENTS.md](AGENTS.md). Use the new game's README or player guide for play instructions. Steam is the default storefront. If you choose a different distribution method, update the design and [release verification task](docs/TASKS.md#game-002--verify-storefront-release-readiness).
 4. Adapt the first playable milestone in the [roadmap](docs/ROADMAP.md) and its starter task in the [task register](docs/TASKS.md). Put feature-specific checks in the owning task and use the [handoff block](AGENTS.md#handoff) during longer work. Follow the [licensing guidance](AGENTS.md#third-party-tools-and-assets) when choosing tools and assets.
 5. Commit the customized documentation in the new game's repository. Use the [decision record template](docs/decisions/TEMPLATE.md) when a lasting choice needs its reasoning recorded.
 

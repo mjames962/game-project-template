@@ -16,6 +16,10 @@ When part of a milestone is playable, add a **Current build** note that links to
 
 **Tasks** — [GAME-001 · Build a playable core loop](TASKS.md#game-001--build-a-playable-core-loop)
 
+## Storefront release readiness
+
+Plan for Steam by default and use the developer's choice recorded in the [game design](GAME_DESIGN.md#project-overview). Schedule [release verification](TASKS.md#game-002--verify-storefront-release-readiness) when a candidate for the chosen storefront is available.
+
 ## Adding a milestone
 
 Copy this block and place it in delivery order. Keep the completion criteria observable and link each task to its record.
