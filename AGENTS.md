@@ -68,9 +68,9 @@ If a request depends on an assumption that conflicts with the current build, con
 
 ## Steam development and release
 
-- Steam is the default target storefront. The developer can choose a different storefront or distribution method. Record that choice in the [game design](docs/GAME_DESIGN.md#project-overview), update the [release verification task](docs/TASKS.md#game-002--verify-storefront-release-readiness), and follow the chosen platform's current requirements.
+- Steam is the default when the game needs a storefront. The developer can choose another storefront, direct distribution, or a project with no planned release. Record that choice in the [game design](docs/GAME_DESIGN.md#project-overview) and adapt the [release verification task](docs/TASKS.md#game-002--verify-storefront-release-readiness) accordingly.
 - For a Steam-targeted game, consult the [Steamworks API overview](https://partner.steamgames.com/doc/sdk/api) when a feature could use Steam services. Assess the fit against the agreed design and record meaningful integration decisions in the owning task or decision record. Confirm design changes with the developer before adding a Steam dependency or changing the player experience.
-- Check the current Valve terms that apply to the work. Review the project's Steam Distribution Agreement and applicable partner and SDK terms for publishing and integration. Check the [Steam Subscriber Agreement](https://store.steampowered.com/subscriber_agreement/) for player-facing Steam interactions and the [Steam Web API Terms of Use](https://steamcommunity.com/dev/apiterms) if using that API. Ask the developer for access or clarification when terms are unavailable or unclear. Leave agreement acceptance to the authorized publisher.
+- For Steam publishing and integration, check the project's Steam Distribution Agreement and applicable partner and SDK terms. Check the [Steam Subscriber Agreement](https://store.steampowered.com/subscriber_agreement/) for player-facing Steam interactions and the [Steam Web API Terms of Use](https://steamcommunity.com/dev/apiterms) if using that API. Ask the developer for access or clarification when terms are unavailable or unclear. Leave agreement acceptance to the authorized publisher.
 - For Steam release work, use Valve's current [store presence and build review checklist](https://partner.steamgames.com/doc/store/review_process) and record results and open items in the release verification task.
 
 ## AI content and storefront disclosure
@@ -89,7 +89,6 @@ If a request depends on an assumption that conflicts with the current build, con
 
 | Software | Approved purpose and access scope | Approved by and date | Duration or status |
 | --- | --- | --- | --- |
-| [Portable Git for Windows 2.56.1.2](https://github.com/git-for-windows/git/releases/tag/v2.56.1.windows.2) ([Git license](https://github.com/git-for-windows/git/blob/v2.56.1.windows.2/COPYING)) | Review, commit, and push this template's documentation to its configured GitHub remote using a temporary local copy of Portable Git. | Developer, 2026-12-19 | One-time approval for this task. |
 
 ## Handoff
 

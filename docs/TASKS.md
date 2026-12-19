@@ -9,6 +9,8 @@ This register owns task status and verification. Use stable IDs such as `GAME-00
 | Blocked | Work or verification is waiting on a named dependency. |
 | Done | All acceptance criteria have been verified. |
 
+The two planned tasks below are starting points. Adapt them to the game and omit any that do not apply.
+
 ## GAME-001 · Build a playable core loop
 
 - **Milestone** — [M01 · First playable core loop](ROADMAP.md#m01--first-playable-core-loop)
@@ -30,7 +32,7 @@ This register owns task status and verification. Use stable IDs such as `GAME-00
 - **Status** — Planned
 - **Dependencies** — A release candidate and access from the authorized publisher.
 
-The criteria below apply to the template's default Steam storefront. If the developer chooses another distribution method, update the criteria to reflect its agreements, packaging, distribution tests, and review process.
+Use this starter task when a release is planned. The criteria below apply to Steam. For another storefront or direct distribution, adapt them to the agreements, packaging, distribution tests, and review process that apply.
 
 **Acceptance criteria**
 
@@ -44,29 +46,6 @@ The criteria below apply to the template's default Steam storefront. If the deve
 **How to verify** — Use the [Steam development and release instructions](../AGENTS.md#steam-development-and-release), then follow the current storefront's review checklist and record the results against the criteria above.
 
 **Verification** — Pending an authorized release candidate.
-
-## GAME-003 · Document version control and test passes
-
-- **Status** — Done
-
-**Scope** — Add repository guidance for tracking and comparing code and asset iterations.
-
-**Acceptance criteria**
-
-- [x] The agent instructions cover preserving existing work and keeping parallel versions identifiable.
-- [x] The task template explains how to record and reproduce a test pass, and the handoff identifies the active pass.
-
-**Verification** — Reviewed the [agent guidance](../AGENTS.md#version-control-and-test-passes), the handoff, and the task template for consistent pass IDs, version references, results, and selection status.
-
-**AI contribution** — Codex drafted and verified repository workflow documentation using the project instructions and task template as inputs. The guidance is for development use.
-
-## GAME-004 · Document how to challenge assumptions and suggest tools
-
-- **Status** — Done
-- [x] Explain when to flag an assumption, propose an alternative, and refer a design decision to the developer.
-- [x] Explain when to suggest plugins or tools, including free and open-source options, and link to the existing software approval rules.
-
-**Verification** — Checked the [assumption guidance](../AGENTS.md#challenge-consequential-assumptions) against the design decision rules and the [tool guidance](../AGENTS.md#third-party-tools-and-assets) against the software approval and licensing rules. Codex drafted this internal workflow guidance from the developer's request and the existing project instructions.
 
 ## Adding a task
 
