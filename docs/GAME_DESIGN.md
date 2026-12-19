@@ -11,7 +11,7 @@ Use **Current build** for playable behavior and **Planned** for agreed design th
 - **Audience and play context** — _Describe who is playing, where, and for how long._
 - **Platforms and input** — _List supported platforms and control methods when known._
 - **Localization** — Plan for multiple languages. _Record the source and fallback languages, confirmed release languages, and which content will be translated._
-- **Distribution** — _Record the developer's chosen storefront, direct distribution method, or whether a release is planned. Steam is the default when a storefront is needed._
+- **Distribution** — _Record the developer's chosen distribution method, if a release is planned. Steam is the template default for digital storefronts._
 
 ## Core loop
 
@@ -27,6 +27,10 @@ Add a subsection per system as it becomes relevant. Describe the player-facing r
 ### Player actions and feedback
 
 _Define the available actions, their constraints, and how the game communicates their results._
+
+### Accessibility
+
+_Record the accessibility targets and open decisions for this game. For core actions and feedback, consider supported input methods, readability at supported display sizes, and cues players can understand when they cannot rely on color or audio alone. Link the applicable checks to their tasks._
 
 ### Progression and outcomes
 

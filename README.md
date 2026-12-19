@@ -7,12 +7,19 @@ A starter documentation set for planning, building, and reviewing a game in a sh
 ## Start a new game
 
 1. Create a Git repository for the game. If you use T3 Code, open the repository as a project.
-2. Copy [AGENTS.md](AGENTS.md) and the [docs](docs) directory into the new project's root, keeping the folder structure.
-3. Fill in the [game design](docs/GAME_DESIGN.md), label current and planned behavior, and add baseline setup, play, test, and build commands to [AGENTS.md](AGENTS.md). Use the new game's README or player guide for play instructions. Steam is the default storefront when a storefront is needed. Record the game's distribution plan and tailor the [release verification task](docs/TASKS.md#game-002--verify-storefront-release-readiness) to it.
-4. Adapt the starter milestone in the [roadmap](docs/ROADMAP.md) and the [starter tasks](docs/TASKS.md) to fit the game. Put feature-specific checks in the owning task and use the [handoff block](AGENTS.md#handoff) during longer work. Follow the [licensing guidance](AGENTS.md#third-party-tools-and-assets) when choosing tools and assets.
+2. Copy [AGENTS.md](AGENTS.md) and the [docs](docs) directory into the new project's root, keeping the folder structure. Carry the template's [MIT notice](LICENSE) with those files. If the game has its own license, preserve the template notice separately.
+3. Fill in the [game design](docs/GAME_DESIGN.md), label current and planned behavior, and add the applicable setup, play, test, and build procedures to [AGENTS.md](AGENTS.md). Use the new game's README or player guide for play instructions. Steam is the template default for digital storefronts. Record the game's distribution plan and tailor the [release verification task](docs/TASKS.md#game-002--verify-storefront-release-readiness) to it.
+4. Adapt the starter milestone in the [roadmap](docs/ROADMAP.md) and the [starter tasks](docs/TASKS.md) to fit the game. If you omit or rename a starter task, milestone, or release section, update or remove its links and check that the remaining links resolve. Put feature-specific checks in the owning task and use the [handoff block](AGENTS.md#handoff) during longer work. Follow the [licensing guidance](AGENTS.md#third-party-tools-and-assets) when choosing tools and assets.
 5. Commit the customized documentation in the new game's repository. Use the [decision record template](docs/decisions/TEMPLATE.md) when a lasting choice needs its reasoning recorded.
+6. [Verify the first setup](AGENTS.md#verify-the-first-setup) from a fresh checkout of the new game's repository.
 
 Keep this project as the reusable master copy. Record each game's design, tasks, and verification in that game's own repository.
+
+Keep the files copied into new games limited to reusable guidance and clearly labeled starter examples. Record template maintenance work, verification results, and one-time approvals in the template repository's history or maintenance records outside the files copied to new games.
+
+## Update an existing game
+
+Review the [template changelog](CHANGELOG.md) and adopt only the entries that fit the game. Compare each change with the game's decisions and procedures. Keep its commands, approval records, task history, and release rules in place when updating reusable guidance. Record what was adopted and verify the affected workflow in the owning game task.
 
 ## License
 

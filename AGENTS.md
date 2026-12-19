@@ -9,6 +9,7 @@ Read this file at the start of any implementation or review. Use the table to fi
 | [Game design](docs/GAME_DESIGN.md) | Intended player experience or behavior affected by the work |
 | [Roadmap](docs/ROADMAP.md) | Milestone scope, sequencing, or completion criteria |
 | [Tasks](docs/TASKS.md) | Task scope, status, acceptance criteria, verification, or the template for adding a task |
+| [Testing](docs/TESTING.md) | Which shared checks to run and what each kind of verification establishes |
 | [Decision records](docs/decisions/) | The rationale or constraints behind a lasting choice |
 | This file | Repository workflow and verification commands |
 
@@ -25,7 +26,7 @@ For game work with independent assignments, delegate by default and run assignme
 1. Find the task by ID. For new project work, create a task with a clear outcome and observable acceptance criteria. For a read-only review, use an existing task or identify the relevant design sections in the review.
 2. Read the relevant design and decision records. Use the task's verification commands and the baseline checks below where applicable.
 3. Implement within the task's scope, or review the implementation against the same criteria. Check the behavior through the normal player or developer workflow where practical.
-4. Record the checks and outcomes in the task when updating project files. Record unverified criteria and their blockers. A read-only review reports this evidence in its findings.
+4. Record [verification evidence](docs/TESTING.md#recording-evidence) in the task when updating project files. Record unverified criteria and their blockers. A read-only review reports this evidence in its findings.
 5. Update the design alongside any change to intended behavior. Use **Current build** and **Planned** labels in design sections that mix the two. Keep play instructions in the player guide and record the rationale for lasting choices in decision records.
 6. Mark the task done once its acceptance criteria are verified. Publish player-facing docs with the implementation they describe. For a docs-only commit or pull request, verify descriptions of playable behavior and commands against the destination branch and what the change will include.
 
@@ -38,17 +39,23 @@ If a request depends on an assumption that conflicts with the current build, con
 - Before editing, check the current branch or worktree, the base revision, and any existing changes. Preserve other contributors' edits, coordinate overlapping work, and keep commits focused with messages that describe the change. Get the developer's approval before rewriting shared history or discarding someone else's work.
 - Give each test pass a stable, descriptive ID tied to its task, such as `GAME-014-pass-02-short-dash`. Keep code variants on separate branches or in separate worktrees when they need to coexist. Give asset variants distinct paths or revision IDs and record which variant the scene or build uses. Keep the baseline and earlier passes available while they are being compared.
 - In the owning [task record](docs/TASKS.md#adding-a-task), record each pass's baseline, what changed, and the exact code revision, asset revisions, or build tested. If a pass uses uncommitted edits, identify the worktree and the edits. Record how to run or select the pass, its results, and its status. Use the pass ID in feedback and handoffs.
+- Before running a comparison, record the question it should answer and what result would justify adopting the pass. Confirm the active build, rules, and asset versions that affect the test, and record what was actually used with the result. Keep relevant test conditions consistent across variants. If several changes are tested together, record which conclusions the comparison supports and which would need a separate test.
 - When the developer selects a pass, record the decision and verify that the active scene or build uses the selected versions. Mark the other passes as retained for comparison, superseded, or archived so the next agent can tell which version to use.
 
 ## Code quality and performance
 
 - Prefer simple, readable implementations with clear responsibilities and data ownership. Reuse existing code where it fits, and structure changes so foreseeable growth or new features can be handled without rewriting unrelated systems. Add abstractions when they solve a concrete need.
 - Consider how work grows with player count, world size, or content volume. Pay particular attention to per-frame work, physics, and network updates. Measure suspected bottlenecks under representative conditions when practical, and verify that significant optimizations preserve expected behavior.
+- When changing save formats, settings, or identifiers stored in persistent data, check what happens to data from the previous build. Where practical, test loading representative older saves or settings and verify any migration preserves player progress and preferences. Flag a planned compatibility break to the developer before implementing it.
+
+## Asset sources and exports
+
+When creating or updating an exported asset, record the editable source and revision, the export command or settings, and the imported file or resource the game actually loads. After re-exporting, verify the updated asset through the relevant scene or normal game entry point.
 
 ## Localization
 
 - Plan for multiple languages by default, even if early builds use one language. Record the source language, fallback, and any confirmed release languages in the [game design](docs/GAME_DESIGN.md#project-overview). The developer decides which languages to ship.
-- Put player-facing text in the engine's localization resources using stable keys. Give translators complete messages and clear placeholders. Use locale-aware formatting and plural rules where applicable. Keep translated text separate from gameplay identifiers, saved data keys, and network fields.
+- For software games, put localizable player-facing text in the project's localization resources using stable keys. For printed or other static materials, keep editable text available for each language. Give translators complete messages and clear placeholders. Use locale-aware formatting and plural rules where applicable. Keep translated text separate from gameplay identifiers, saved data keys, and network fields.
 - Allow layouts to wrap and expand. Check font coverage, character shaping, and text direction for the intended languages. Keep text in artwork and video editable or provide a way to replace or subtitle it.
 - When changing player-facing UI, check for missing translations and clipped text using a secondary locale or pseudolocalization where practical. Before release, verify that advertised languages are available and usable in the build.
 
@@ -66,9 +73,13 @@ If a request depends on an assumption that conflicts with the current build, con
 - If you are unsure how to handle personal data, consult the [EU General Data Protection Regulation (GDPR)](https://eur-lex.europa.eu/legal-content/ENG/ALL/?uri=celex%3A32016R0679) and the [European Commission's GDPR guidance](https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/principles-gdpr_en). If the permitted purpose, access, sharing, or retention remains unclear, pause that part of the task and ask the user to clarify.
 - If personal data or credentials may have been exposed, pause further sharing and promptly alert the user. Report what category of data was involved and where it appeared without reproducing the sensitive contents.
 
+## Release candidate verification
+
+Prepare the candidate from the recorded revision using the documented production process. Where applicable, install or unpack the actual package in a clean environment. Set up or launch the game as a player would using the supplied materials. Record the revision, package or build ID if applicable, test environment, and results in the release task.
+
 ## Steam development and release
 
-- Steam is the default when the game needs a storefront. The developer can choose another storefront, direct distribution, or a project with no planned release. Record that choice in the [game design](docs/GAME_DESIGN.md#project-overview) and adapt the [release verification task](docs/TASKS.md#game-002--verify-storefront-release-readiness) accordingly.
+- Steam is the template default for digital storefronts. The developer can choose a different distribution plan or leave release unplanned. Record that choice in the [game design](docs/GAME_DESIGN.md#project-overview) and adapt the [release verification task](docs/TASKS.md#game-002--verify-storefront-release-readiness) accordingly.
 - For a Steam-targeted game, consult the [Steamworks API overview](https://partner.steamgames.com/doc/sdk/api) when a feature could use Steam services. Assess the fit against the agreed design and record meaningful integration decisions in the owning task or decision record. Confirm design changes with the developer before adding a Steam dependency or changing the player experience.
 - For Steam publishing and integration, check the project's Steam Distribution Agreement and applicable partner and SDK terms. Check the [Steam Subscriber Agreement](https://store.steampowered.com/subscriber_agreement/) for player-facing Steam interactions and the [Steam Web API Terms of Use](https://steamcommunity.com/dev/apiterms) if using that API. Ask the developer for access or clarification when terms are unavailable or unclear. Leave agreement acceptance to the authorized publisher.
 - For Steam release work, use Valve's current [store presence and build review checklist](https://partner.steamgames.com/doc/store/review_process) and record results and open items in the release verification task.
@@ -94,10 +105,13 @@ If a request depends on an assumption that conflicts with the current build, con
 
 For longer tasks, start this block in the task record once the approach and next step are clear. Refresh it after meaningful implementation progress, when verification produces results, and when a blocker or decision changes the next step. Save the current state before starting a long-running check or waiting on a dependency, and refresh it before passing unfinished work to another agent or session. Keep one current block so work can resume even if the session stops unexpectedly.
 
+In the handoff and completion summary, report delivery status for each affected repository.
+
 ```markdown
 **Handoff**
 - **Task** — ID, current status and remaining acceptance criteria.
 - **Changes** — Completed work and files touched in this pass.
+- **Delivery** — Repository and branch or revision. State whether the changes are local and uncommitted, committed locally, or pushed. If pushed, identify the destination branch.
 - **Existing edits** — Relevant changes already in the worktree and any overlap to check.
 - **Verification** — Commands run and outcomes, plus checks still pending. For comparison work, name the active test pass and link to the recorded versions and results.
 - **Next step** — The first concrete action to resume.
@@ -114,7 +128,11 @@ Fill in the shared commands when the project chooses a toolchain. Include prereq
 | --- | --- |
 | Set up the project | _To fill in_ |
 | Run or play the game locally | _To fill in_ |
-| Run baseline checks | _To fill in_ |
+| Run baseline checks | Fill in and use the [test index](docs/TESTING.md). |
 | Build a playable version | _To fill in_ |
 
 Run the task's checks and select baseline checks for the shared behavior affected. For multiplayer games, run the relevant multiplayer checks when networked behavior changes or the acceptance criteria require multiplayer evidence. Record commands and outcomes in the task. For manual checks, record the steps, environment and observed result.
+
+### Verify the first setup
+
+Once the template has been adapted to a game, use a fresh checkout to verify that someone following only the project docs can find the intended design, complete the available setup, start the game, and run or follow the first documented check. Make any missing prerequisites, assets, settings, or steps explicit. If the game has no playable build or check yet, verify what is available and record the remaining steps as pending in the owning task.

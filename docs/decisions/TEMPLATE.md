@@ -20,6 +20,8 @@ What did the project choose and why? Include any alternatives that materially in
 
 What tradeoffs or follow-up work does the choice create?
 
+If the choice leaves a known limitation, temporary solution, or deferred issue, record its impact and what should trigger a review. Link to an owning task if it needs follow-up.
+
 ## References
 
 Link to the design, workflow, or task that reflects the decision.

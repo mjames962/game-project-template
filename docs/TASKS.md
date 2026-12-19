@@ -9,7 +9,13 @@ This register owns task status and verification. Use stable IDs such as `GAME-00
 | Blocked | Work or verification is waiting on a named dependency. |
 | Done | All acceptance criteria have been verified. |
 
-The two planned tasks below are starting points. Adapt them to the game and omit any that do not apply.
+## Active task index
+
+_When work starts or becomes blocked, link to its task record here and remove the link when the work closes. Keep detailed status and verification in the task record. When moving older records to individual files, keep the task IDs and update incoming links or leave a link at the original section._
+
+## Starter tasks
+
+The two planned tasks below are starting points. Adapt them to the game and omit any that do not apply. When omitting or renaming a starter task, update or remove its incoming links, including references from the roadmap and agent instructions.
 
 ## GAME-001 · Build a playable core loop
 
@@ -21,7 +27,7 @@ The two planned tasks below are starting points. Adapt them to the game and omit
 
 - [ ] A playthrough using the normal game entry point meets the linked milestone's completion criteria.
 
-**How to verify** — From the normal game entry point, play through the core loop and check each milestone criterion. Add the exact launch and feature verification steps once the toolchain is chosen.
+**How to verify** — Start the game using its normal setup or entry point. Play through the core loop and check each milestone criterion. Record the exact setup and verification steps for the game.
 
 **Verification** — Pending.
 
@@ -40,7 +46,7 @@ Use this starter task when a release is planned. The criteria below apply to Ste
 - [ ] Verify store claims, disclosures and supported features against the actual candidate and Valve's current [review checklist](https://partner.steamgames.com/doc/store/review_process).
 - [ ] Verify that each language advertised on the storefront is available and usable in the candidate. Check the [localization guidance](../AGENTS.md#localization) for text, layouts, and fallback behavior.
 - [ ] Reconcile the [AI provenance records](../AGENTS.md#ai-content-and-storefront-disclosure) with the release candidate and store materials. Have the publisher verify the required disclosures against the chosen storefront's current policy. For Steam, check the [Content Survey](https://partner.steamgames.com/doc/gettingstarted/contentsurvey), including shipped pre-generated content and any live generation and its safeguards.
-- [ ] Install the candidate through Steam on a clean test system. Launch it from the Steam library and exercise each advertised mode and integrated Steam feature. Record the build and results.
+- [ ] Follow the [release candidate verification guidance](../AGENTS.md#release-candidate-verification). Install the candidate through Steam on a clean test system, launch it from the Steam library, and exercise each advertised mode and integrated Steam feature. Record the source revision, build, environment, and results.
 - [ ] Record Valve's store page and build review outcomes and resolve any findings before release.
 
 **How to verify** — Use the [Steam development and release instructions](../AGENTS.md#steam-development-and-release), then follow the current storefront's review checklist and record the results against the criteria above.
@@ -50,6 +56,8 @@ Use this starter task when a release is planned. The criteria below apply to Ste
 ## Adding a task
 
 Copy this block. Use criteria that someone can check through a test, a playthrough, or inspection of the deliverable.
+
+For exploratory work, use a separate task when the answer will determine whether to implement a change. Record the question, time limit, and evidence needed to decide. Close the task with a decision and its evidence, or record the specific unresolved question and what would answer it. Track implementation separately once the direction is confirmed.
 
 ```markdown
 ## GAME-NNN · Task title
@@ -66,11 +74,15 @@ Copy this block. Use criteria that someone can check through a test, a playthrou
 
 **How to verify** — List feature-specific commands or manual steps with the behavior they check. Link to shared commands or existing procedures where applicable.
 
-**Verification** — Record the commands or procedures used, their outcomes and any criteria still pending.
+**Verification** — Follow the [evidence guidance](TESTING.md#recording-evidence). Record what was checked, the version, the result, and any pending criteria. Link prior results when they support the current change and explain why they apply.
 
-**Test passes** — When comparing iterations, follow the [version control guidance](../AGENTS.md#version-control-and-test-passes). For each pass, record its ID, baseline, changes, exact code and asset versions or build ID, how to run or select it, results, and status. Record which pass the developer selected once decided.
+**Test passes** — When comparing iterations, follow the [version control guidance](../AGENTS.md#version-control-and-test-passes). Record the question, comparison conditions, and what would justify adopting a pass. For each pass, record its ID, baseline, changes, verified active versions, how to run or select it, results, and status. Record any limits on what the comparison shows and which pass the developer selected once decided.
+
+**Closing test passes** — Record the decision and rebuild or retrieval details for the selected pass and baseline using the [retention guidance](TESTING.md#closing-and-retaining-test-passes).
 
 **Blockers** — Record what is blocked and what would unblock it.
+
+**Known limitations** — If the task leaves a workaround, temporary asset, or deferred issue, record who or what it affects and what should trigger a revisit. Link to the owning task or decision when it is tracked separately.
 
 **Handoff** — Keep the [handoff block](../AGENTS.md#handoff) current during longer tasks and when passing unfinished work to another agent or session.
 ```

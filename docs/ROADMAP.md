@@ -8,6 +8,8 @@ When part of a milestone is playable, add a **Current build** note that links to
 
 **Outcome** — A player can complete one pass through the game's main experience.
 
+**Scope boundary** — Include the interactions and feedback needed to complete that pass. Identify which related features can be scheduled for a later milestone.
+
 **Completion criteria**
 
 - The player can enter the game and reach the main interaction.
@@ -28,6 +30,8 @@ Copy this block and place it in delivery order. Keep the completion criteria obs
 ## MNN · Milestone name
 
 **Outcome** — What will be possible once this milestone is complete?
+
+**Scope boundary** — What must be included to reach the outcome, and which related work can wait?
 
 **Completion criteria**
 
