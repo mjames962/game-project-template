@@ -45,6 +45,29 @@ The criteria below apply to the template's default Steam storefront. If the deve
 
 **Verification** — Pending an authorized release candidate.
 
+## GAME-003 · Document version control and test passes
+
+- **Status** — Done
+
+**Scope** — Add repository guidance for tracking and comparing code and asset iterations.
+
+**Acceptance criteria**
+
+- [x] The agent instructions cover preserving existing work and keeping parallel versions identifiable.
+- [x] The task template explains how to record and reproduce a test pass, and the handoff identifies the active pass.
+
+**Verification** — Reviewed the [agent guidance](../AGENTS.md#version-control-and-test-passes), the handoff, and the task template for consistent pass IDs, version references, results, and selection status.
+
+**AI contribution** — Codex drafted and verified repository workflow documentation using the project instructions and task template as inputs. The guidance is for development use.
+
+## GAME-004 · Document how to challenge assumptions and suggest tools
+
+- **Status** — Done
+- [x] Explain when to flag an assumption, propose an alternative, and refer a design decision to the developer.
+- [x] Explain when to suggest plugins or tools, including free and open-source options, and link to the existing software approval rules.
+
+**Verification** — Checked the [assumption guidance](../AGENTS.md#challenge-consequential-assumptions) against the design decision rules and the [tool guidance](../AGENTS.md#third-party-tools-and-assets) against the software approval and licensing rules. Codex drafted this internal workflow guidance from the developer's request and the existing project instructions.
+
 ## Adding a task
 
 Copy this block. Use criteria that someone can check through a test, a playthrough, or inspection of the deliverable.
@@ -65,6 +88,8 @@ Copy this block. Use criteria that someone can check through a test, a playthrou
 **How to verify** — List feature-specific commands or manual steps with the behavior they check. Link to shared commands or existing procedures where applicable.
 
 **Verification** — Record the commands or procedures used, their outcomes and any criteria still pending.
+
+**Test passes** — When comparing iterations, follow the [version control guidance](../AGENTS.md#version-control-and-test-passes). For each pass, record its ID, baseline, changes, exact code and asset versions or build ID, how to run or select it, results, and status. Record which pass the developer selected once decided.
 
 **Blockers** — Record what is blocked and what would unblock it.
 

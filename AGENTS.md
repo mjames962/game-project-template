@@ -29,6 +29,17 @@ For game work with independent assignments, delegate by default and run assignme
 5. Update the design alongside any change to intended behavior. Use **Current build** and **Planned** labels in design sections that mix the two. Keep play instructions in the player guide and record the rationale for lasting choices in decision records.
 6. Mark the task done once its acceptance criteria are verified. Publish player-facing docs with the implementation they describe. For a docs-only commit or pull request, verify descriptions of playable behavior and commands against the destination branch and what the change will include.
 
+### Challenge consequential assumptions
+
+If a request depends on an assumption that conflicts with the current build, confirmed design, or available evidence, flag the assumption and explain how it affects the outcome. Suggest an alternative when you have one. If resolving the issue requires a design decision, ask the developer and continue any independent work.
+
+## Version control and test passes
+
+- Before editing, check the current branch or worktree, the base revision, and any existing changes. Preserve other contributors' edits, coordinate overlapping work, and keep commits focused with messages that describe the change. Get the developer's approval before rewriting shared history or discarding someone else's work.
+- Give each test pass a stable, descriptive ID tied to its task, such as `GAME-014-pass-02-short-dash`. Keep code variants on separate branches or in separate worktrees when they need to coexist. Give asset variants distinct paths or revision IDs and record which variant the scene or build uses. Keep the baseline and earlier passes available while they are being compared.
+- In the owning [task record](docs/TASKS.md#adding-a-task), record each pass's baseline, what changed, and the exact code revision, asset revisions, or build tested. If a pass uses uncommitted edits, identify the worktree and the edits. Record how to run or select the pass, its results, and its status. Use the pass ID in feedback and handoffs.
+- When the developer selects a pass, record the decision and verify that the active scene or build uses the selected versions. Mark the other passes as retained for comparison, superseded, or archived so the next agent can tell which version to use.
+
 ## Code quality and performance
 
 - Prefer simple, readable implementations with clear responsibilities and data ownership. Reuse existing code where it fits, and structure changes so foreseeable growth or new features can be handled without rewriting unrelated systems. Add abstractions when they solve a concrete need.
@@ -43,6 +54,7 @@ For game work with independent assignments, delegate by default and run assignme
 
 ## Third-party tools and assets
 
+- When you identify a recurring bottleneck, manual step, or quality issue, suggest a plugin or tool if it offers a clear improvement. Include free and open-source options where they fit. Explain which step the tool would improve, the setup and maintenance it requires, and any licensing, data access, or redistribution implications. Keep working with the approved toolchain where practical and follow the [software approval rules](#software-access-and-approvals) before installing, connecting, or using a tool outside it.
 - Before using a third-party tool, dependency, or asset, check the applicable terms from the publisher or rights holder. Check the version and source you are using, and confirm the terms cover the intended use. Include fonts, audio, reference material, and assets made or modified with external tools. Check terms for the tool, input assets, and generated output where they apply.
 - Record the source, version or asset identifier, license or terms, permitted use, and any restrictions in the task or a linked third-party notice. Preserve required license texts and attribution. Satisfy applicable obligations for modifications, source availability, and redistribution when sharing source or packaging builds.
 - Before committing third-party material, including to a private repository, or sharing it in a build, confirm that the intended recipients and distribution are permitted. If terms are missing or unclear, pause the affected use or sharing and ask the user to clarify. Use a confirmed alternative where the task allows it.
@@ -75,10 +87,9 @@ For game work with independent assignments, delegate by default and run assignme
 
 ### Developer-approved additional software
 
-No additional software approvals are currently recorded.
-
 | Software | Approved purpose and access scope | Approved by and date | Duration or status |
 | --- | --- | --- | --- |
+| [Portable Git for Windows 2.56.1.2](https://github.com/git-for-windows/git/releases/tag/v2.56.1.windows.2) ([Git license](https://github.com/git-for-windows/git/blob/v2.56.1.windows.2/COPYING)) | Review, commit, and push this template's documentation to its configured GitHub remote using a temporary local copy of Portable Git. | Developer, 2026-12-19 | One-time approval for this task. |
 
 ## Handoff
 
@@ -89,7 +100,7 @@ For longer tasks, start this block in the task record once the approach and next
 - **Task** — ID, current status and remaining acceptance criteria.
 - **Changes** — Completed work and files touched in this pass.
 - **Existing edits** — Relevant changes already in the worktree and any overlap to check.
-- **Verification** — Commands run and outcomes, plus checks still pending.
+- **Verification** — Commands run and outcomes, plus checks still pending. For comparison work, name the active test pass and link to the recorded versions and results.
 - **Next step** — The first concrete action to resume.
 - **Blockers or decisions** — What is needed, from whom, and which work depends on it.
 ```
