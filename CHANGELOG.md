@@ -2,8 +2,9 @@
 
 Use these entries to decide which changes to apply to an existing game. See [how to update a game](README.md#update-an-existing-game).
 
-## Unreleased
+## Recent changes
 
+- Select checks based on the change and affected behavior. Run the full suite when the project workflow or release criteria require it.
 - Check incoming links when tailoring starter sections and verify the first game setup from a fresh checkout.
 - Confirm the active version before comparing passes, distinguish current checks from earlier evidence, and report delivery status per repository. Keep maintenance history outside the files copied into new games.
 - Define milestone scope boundaries, time-box exploratory tasks, capture regression checks, and record what should trigger a review of known limitations.

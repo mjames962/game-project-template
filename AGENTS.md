@@ -131,7 +131,7 @@ Fill in the shared commands when the project chooses a toolchain. Include prereq
 | Run baseline checks | Fill in and use the [test index](docs/TESTING.md). |
 | Build a playable version | _To fill in_ |
 
-Run the task's checks and select baseline checks for the shared behavior affected. For multiplayer games, run the relevant multiplayer checks when networked behavior changes or the acceptance criteria require multiplayer evidence. Record commands and outcomes in the task. For manual checks, record the steps, environment and observed result.
+Run the task's required checks and use the [test-selection guidance](docs/TESTING.md#selecting-checks) to cover the behavior affected by the change. For multiplayer games, run the relevant multiplayer checks when networked behavior changes or the acceptance criteria require multiplayer evidence. Record commands and outcomes in the task. For manual checks, record the steps, environment and observed result.
 
 ### Verify the first setup
 

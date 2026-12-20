@@ -11,6 +11,12 @@ Once shared checks are available, document one command here for a short, repeata
 | Multiplayer behavior | _If applicable, add local peer rehearsals and external playtest procedures._ |
 | Packaging or release | [Release candidate verification](../AGENTS.md#release-candidate-verification). Add the package checks for each supported distribution method. |
 
+## Selecting checks
+
+Run the task's required checks and the tests relevant to the change, including behavior that depends on what changed. Broaden coverage when the change affects shared systems or its impact is uncertain. Run the full suite when required by the project's workflow or release criteria. Record what you ran and any relevant checks you couldn't run.
+
+For example, a documentation link fix calls for a link check. A change to shared input handling calls for checks of the gameplay actions and menus that depend on it.
+
 ## Recording evidence
 
 State what you ran, played, or inspected, which revision or game version you checked, and what the result establishes. Record checks still pending and any blockers. When relying on earlier evidence, link it, identify the version it covers, and explain why it applies to the current change. Treat findings inferred from inspection as such until the relevant behavior is exercised.
