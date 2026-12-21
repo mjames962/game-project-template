@@ -8,6 +8,7 @@ Once shared checks are available, document one command here for a short, repeata
 | --- | --- |
 | Game rules or persistent data | _Add the quick rules, save, or settings checks that apply._ |
 | Controls, layout, or player feedback | _Add interaction, localization, and accessibility checks that apply._ |
+| Item and interaction catalogue, if used | [Check edited rows and links](catalogue/README.md#check-edits). Verify changed gameplay separately and record scenario IDs in the owning task. |
 | Multiplayer behavior | _If applicable, add local peer rehearsals and external playtest procedures._ |
 | Packaging or release | [Release candidate verification](../AGENTS.md#release-candidate-verification). Add the package checks for each supported distribution method. |
 

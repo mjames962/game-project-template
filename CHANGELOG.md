@@ -4,6 +4,20 @@ Use these entries to decide which changes to apply to an existing game. See [how
 
 ## Recent changes
 
+- Add an optional [item and interaction catalogue](docs/catalogue/README.md) for games with many interacting items or actions. Existing games can adopt the directory and the catalogue guidance in AGENTS.md and docs/TESTING.md independently of other template changes.
+<!--
+GAME-005 · Reusable item and interaction catalogue. Status: Done.
+Acceptance: Keep the starter inactive, support category lookup and stable IDs,
+and verify the optional checker with empty, populated and invalid examples.
+Verification: Local main at 8e8014b with uncommitted edits. Codex GPT-6.3
+Astra adapted the developer's existing catalogue workflow and checker for
+reusable project documentation. Verified all five incoming links, the
+inactive index and a temporary copy using the gardening example (two
+scenarios, six local links). Windows PowerShell rejected duplicate IDs,
+duplicate categories, missing anchors, invalid states and missing evidence
+links. No game-specific content or runtime dependency required.
+-->
+
 - Document time zone preferences, machine checks, temporary OS setting changes, and status reports for scheduled work. Continue independent work while the developer is away and defer only critical decisions that require their input.
 <!--
 GAME-004 · Document scheduling and unattended work. Status: Done.

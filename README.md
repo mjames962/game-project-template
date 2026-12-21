@@ -13,6 +13,8 @@ A starter documentation set for planning, building, and reviewing a game in a sh
 5. Commit the customized documentation in the new game's repository. Use the [decision record template](docs/decisions/TEMPLATE.md) when a lasting choice needs its reasoning recorded.
 6. [Verify the first setup](AGENTS.md#verify-the-first-setup) from a fresh checkout of the new game's repository.
 
+For games with many item uses or interacting systems, consider the [optional item and interaction catalogue](docs/catalogue/README.md). Leave it empty until it helps. The examples add no game requirements.
+
 Keep this project as the reusable master copy. Record each game's design, tasks, and verification in that game's own repository.
 
 Keep the files copied into new games limited to reusable guidance and clearly labeled starter examples. Record template maintenance work, verification results, and one-time approvals in the template repository's history or maintenance records outside the files copied to new games.

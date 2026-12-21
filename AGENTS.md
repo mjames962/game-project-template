@@ -7,6 +7,7 @@ Read this file at the start of any implementation or review. Use the table to fi
 | Document | Consult when you need |
 | --- | --- |
 | [Game design](docs/GAME_DESIGN.md) | Intended player experience or behavior affected by the work |
+| [Optional item and interaction catalogue](docs/catalogue/README.md) | Cross-system item uses, actions and related checks when the game uses a catalogue |
 | [Roadmap](docs/ROADMAP.md) | Milestone scope, sequencing, or completion criteria |
 | [Tasks](docs/TASKS.md) | Task scope, status, acceptance criteria, verification, or the template for adding a task |
 | [Testing](docs/TESTING.md) | Which shared checks to run and what each kind of verification establishes |
@@ -18,6 +19,8 @@ Consult the relevant project docs for design decisions. Agents must not make des
 Verify that relevant docs accurately describe the game and clearly identify planned behavior. When you find an inconsistency, check the game and the documented intent. Correct stale or inaccurate docs and fix implementation that diverges from confirmed intent when the fix is in scope. Report inconsistencies you cannot fix within the scope of the task, including during read-only reviews.
 
 Link to the document that owns a fact. When two records disagree, check the relevant history and task context. Surface any unresolved conflict and keep affected tasks open until their criteria can be verified.
+
+Use the catalogue when item uses or interacting systems become difficult to track in the design and tasks alone. An empty index needs no upkeep. When active, search by item, action or ID before adding a scenario. Update only affected rows, cite IDs in the owning task and [check catalogue edits](docs/catalogue/README.md#check-edits). Starter examples are not design decisions.
 
 ## Make a change or run a review
 
