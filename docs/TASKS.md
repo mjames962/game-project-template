@@ -78,7 +78,7 @@ For exploratory work, use a separate task when the answer will determine whether
 
 **Test passes** — When comparing iterations, follow the [version control guidance](../AGENTS.md#version-control-and-test-passes). Record the question, comparison conditions, and what would justify adopting a pass. For each pass, record its ID, baseline, changes, verified active versions, how to run or select it, results, and status. Record any limits on what the comparison shows and which pass the developer selected once decided.
 
-**Closing test passes** — Record the decision and rebuild or retrieval details for the selected pass and baseline using the [retention guidance](TESTING.md#closing-and-retaining-test-passes).
+**Closing test passes** — Follow the [retention guidance](TESTING.md#closing-and-retaining-test-passes). Record the latest and previous verified builds, replacement checks, and each named comparison baseline's purpose and retirement condition. For cleanup, list retired copies, recovery instructions for retained versions and post-cleanup checks.
 
 **Blockers** — Record what is blocked and what would unblock it.
 

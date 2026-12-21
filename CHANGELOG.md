@@ -4,6 +4,25 @@ Use these entries to decide which changes to apply to an existing game. See [how
 
 ## Recent changes
 
+- Keep the latest and previous verified local builds plus named comparison baselines. Verify replacements before retiring older exports. Periodically review duplicate assets and installer archives while preserving reproducible builds. See the [version control guidance](AGENTS.md#version-control-and-test-passes) and [test pass retention guidance](docs/TESTING.md#closing-and-retaining-test-passes).
+<!--
+GAME-006 · Document build and variant retention. Status: Done.
+Acceptance: Define the default local build pair, limit extra test builds to
+active comparisons, and document safe retirement of superseded variants.
+Verification: Inspected the local edits on main at bc36a29. Confirmed the
+retention criteria and release exceptions, resolved all five affected links
+to their headings, and checked the four edited files for trailing whitespace
+and conflict markers with PowerShell. Git CLI was unavailable.
+
+GAME-006 follow-up · Verify replacements and review storage. Done.
+Keep both verified builds if a candidate fails. Protect named baselines and
+check recoverability before clearing duplicate assets or installer archives.
+Codex assisted with template documentation only, using developer guidance.
+Local main bc36a29 with existing GAME-006 edits. PowerShell checked all seven
+links to the retention and version control headings across the four edited
+files, the policy text, trailing whitespace and conflict markers.
+-->
+
 - Add an optional [item and interaction catalogue](docs/catalogue/README.md) for games with many interacting items or actions. Existing games can adopt the directory and the catalogue guidance in AGENTS.md and docs/TESTING.md independently of other template changes.
 <!--
 GAME-005 · Reusable item and interaction catalogue. Status: Done.
