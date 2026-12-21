@@ -4,6 +4,15 @@ Use these entries to decide which changes to apply to an existing game. See [how
 
 ## Recent changes
 
+- Account for the [available budget](AGENTS.md#work-within-the-available-budget) on every task. Checkpoint longer work and save a handoff before a limit interrupts unfinished work.
+<!--
+GAME-007 · Document budget-aware scheduled handoffs. Status: Done.
+Acceptance: Cover visible limits, unknown usage, and resuming paused work
+across routine and scheduled tasks, with lightweight handling of brief work.
+Verification: Inspected local edits on main at a66c5cf against these cases.
+Budget, scheduling and handoff links resolved and git diff --check passed.
+-->
+
 - Keep the latest and previous verified local builds plus named comparison baselines. Verify replacements before retiring older exports. Periodically review duplicate assets and installer archives while preserving reproducible builds. See the [version control guidance](AGENTS.md#version-control-and-test-passes) and [test pass retention guidance](docs/TESTING.md#closing-and-retaining-test-passes).
 <!--
 GAME-006 · Document build and variant retention. Status: Done.

@@ -33,6 +33,12 @@ For game work with independent assignments, delegate by default and run assignme
 5. Update the design alongside any change to intended behavior. Use **Current build** and **Planned** labels in design sections that mix the two. Keep play instructions in the player guide and record the rationale for lasting choices in decision records.
 6. Mark the task done once its acceptance criteria are verified. Publish player-facing docs with the implementation they describe. For a docs-only commit or pull request, verify descriptions of playable behavior and commands against the destination branch and what the change will include.
 
+### Work within the available budget
+
+- For every task, check any developer-set run budget and any remaining provider usage the runner makes available. Recheck at meaningful checkpoints on longer tasks, especially before starting a costly step.
+- For work that may outlast the run, save a [handoff](#handoff) early and update it as you finish each stage. When remaining usage is unknown, work in small steps so an abrupt cutoff leaves a usable checkpoint. Brief tasks need a handoff only if interrupted with work remaining.
+- If a warning or the remaining allowance suggests the next step may exceed a limit, pause and save the handoff in the owning task while you still can. Record the limit or warning, the reset time and time zone if known, what was verified, and the first step to take after capacity returns. Keep the task open and use the handoff on the next authorized run.
+
 ### Challenge consequential assumptions
 
 If a request depends on an assumption that conflicts with the current build, confirmed design, or available evidence, flag the assumption and explain how it affects the outcome. Suggest an alternative when you have one. If resolving the issue requires a design decision, ask the developer and continue any independent work.
@@ -109,6 +115,7 @@ Prepare the candidate from the recorded revision using the documented production
 ## Scheduling and unattended work
 
 - Record the task ID, scope, start time, and any recurrence or stopping condition in the task. Use the developer's local time by default and ask whether they prefer another time zone. If their local zone is unclear, ask which one to use. Confirm the scheduled date, time, and named zone. For recurring work, keep the requested local time across daylight saving changes where the scheduler supports it.
+- Account for the [available budget](#work-within-the-available-budget) when planning the run.
 - Before a long run, inspect the relevant OS settings on the machine that will execute it. Check sleep and hibernation, laptop lid behavior and power source where applicable, pending or scheduled restarts, and whether the work can continue if the session locks or signs out. Consider the expected run window. If a setting cannot be checked or an interruption could still occur, record the uncertainty and checkpoint the work so it can resume.
 - Explain any proposed OS setting change, its effect, and how it can be restored. Get the developer's approval before making it. Record the original and temporary values and verify the new settings before the run. After the run ends, report any changed settings and ask whether to restore them. Restore and verify them once the developer approves, including when the run ended early.
 - While the developer is away, defer only critical decisions that require their input or approval, such as resolving unclear design intent or authorizing an irreversible change. Make routine, reversible decisions within the agreed scope and continue all independent work and verification. In the status report, record each deferred decision, why it needs the developer, and what depends on it.
