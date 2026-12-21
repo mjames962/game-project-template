@@ -4,6 +4,27 @@ Use these entries to decide which changes to apply to an existing game. See [how
 
 ## Recent changes
 
+- Document time zone preferences, machine checks, temporary OS setting changes, and status reports for scheduled work. Continue independent work while the developer is away and defer only critical decisions that require their input.
+<!--
+GAME-004 · Document scheduling and unattended work. Status: Done.
+Acceptance: Ask for the developer's time zone preference, check the execution
+machine for interruptions, ask about restoring changed settings, continue
+independent work while deferring only critical decisions that need the
+developer, and report the outcome with enough detail to resume work.
+Verification: Inspected the guidance and both scheduling links in the main
+worktree based on d4b36e2. Checked that the decision rule preserves required
+approvals and directs independent work to continue. git diff --check passed.
+No run was scheduled.
+-->
+- Document how to isolate whitebox playtests and require explicit developer approval before integrating experimental changes into the main game.
+<!--
+GAME-003 · Document the whitebox playtest approval workflow. Status: Done.
+Acceptance: Explain isolation, require explicit developer approval before integration,
+and record how to verify the approved change in the main game.
+Verification: Inspected the local edits to AGENTS.md and docs/TESTING.md on main,
+based on d4b36e2. All three criteria were present, both cross-links resolved to
+their headings, and git diff --check passed. This template has no playable build.
+-->
 - Select checks based on the change and affected behavior. Run the full suite when the project workflow or release criteria require it.
 - Check incoming links when tailoring starter sections and verify the first game setup from a fresh checkout.
 - Confirm the active version before comparing passes, distinguish current checks from earlier evidence, and report delivery status per repository. Keep maintenance history outside the files copied into new games.

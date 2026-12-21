@@ -17,6 +17,12 @@ Run the task's required checks and the tests relevant to the change, including b
 
 For example, a documentation link fix calls for a link check. A change to shared input handling calls for checks of the gameplay actions and menus that depend on it.
 
+## Whitebox playtesting
+
+Use a rough playable scene, level, or prototype to evaluate questions about layout, pacing, or mechanics before investing in final content. In the owning task, record the question, what would justify adopting the change, the baseline and pass ID, how to run the pass, and what you observed.
+
+Use a separate test scene or equivalent isolation. If an experiment changes shared code or assets that the main game loads, isolate those edits in a branch or worktree. Follow the [developer approval rule](../AGENTS.md#version-control-and-test-passes) before integrating the experiment. Approval to run a playtest covers the test session. After integrating the approved changes, verify them through the normal game entry point and record the revision and result in the task.
+
 ## Recording evidence
 
 State what you ran, played, or inspected, which revision or game version you checked, and what the result establishes. Record checks still pending and any blockers. When relying on earlier evidence, link it, identify the version it covers, and explain why it applies to the current change. Treat findings inferred from inspection as such until the relevant behavior is exercised.

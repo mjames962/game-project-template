@@ -40,6 +40,7 @@ If a request depends on an assumption that conflicts with the current build, con
 - Give each test pass a stable, descriptive ID tied to its task, such as `GAME-014-pass-02-short-dash`. Keep code variants on separate branches or in separate worktrees when they need to coexist. Give asset variants distinct paths or revision IDs and record which variant the scene or build uses. Keep the baseline and earlier passes available while they are being compared.
 - In the owning [task record](docs/TASKS.md#adding-a-task), record each pass's baseline, what changed, and the exact code revision, asset revisions, or build tested. If a pass uses uncommitted edits, identify the worktree and the edits. Record how to run or select the pass, its results, and its status. Use the pass ID in feedback and handoffs.
 - Before running a comparison, record the question it should answer and what result would justify adopting the pass. Confirm the active build, rules, and asset versions that affect the test, and record what was actually used with the result. Keep relevant test conditions consistent across variants. If several changes are tested together, record which conclusions the comparison supports and which would need a separate test.
+- Keep experimental changes isolated during [whitebox playtesting](docs/TESTING.md#whitebox-playtesting). Get explicit developer approval before integrating any of those changes into the main game. Record the approved pass and scope in the owning task.
 - When the developer selects a pass, record the decision and verify that the active scene or build uses the selected versions. Mark the other passes as retained for comparison, superseded, or archived so the next agent can tell which version to use.
 
 ## Code quality and performance
@@ -100,6 +101,14 @@ Prepare the candidate from the recorded revision using the documented production
 
 | Software | Approved purpose and access scope | Approved by and date | Duration or status |
 | --- | --- | --- | --- |
+
+## Scheduling and unattended work
+
+- Record the task ID, scope, start time, and any recurrence or stopping condition in the task. Use the developer's local time by default and ask whether they prefer another time zone. If their local zone is unclear, ask which one to use. Confirm the scheduled date, time, and named zone. For recurring work, keep the requested local time across daylight saving changes where the scheduler supports it.
+- Before a long run, inspect the relevant OS settings on the machine that will execute it. Check sleep and hibernation, laptop lid behavior and power source where applicable, pending or scheduled restarts, and whether the work can continue if the session locks or signs out. Consider the expected run window. If a setting cannot be checked or an interruption could still occur, record the uncertainty and checkpoint the work so it can resume.
+- Explain any proposed OS setting change, its effect, and how it can be restored. Get the developer's approval before making it. Record the original and temporary values and verify the new settings before the run. After the run ends, report any changed settings and ask whether to restore them. Restore and verify them once the developer approves, including when the run ended early.
+- While the developer is away, defer only critical decisions that require their input or approval, such as resolving unclear design intent or authorizing an irreversible change. Make routine, reversible decisions within the agreed scope and continue all independent work and verification. In the status report, record each deferred decision, why it needs the developer, and what depends on it.
+- Save a [handoff](#handoff) before starting and update it at meaningful checkpoints. When the run ends, including when it is blocked or interrupted, write a status report in the owning task and link it in the completion message. Include the actual run times and time zone, what was completed, deliverable links and repository status, verification results, unfinished work or decisions, and the next step. Include any OS setting changes and their restoration status.
 
 ## Handoff
 

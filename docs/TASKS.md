@@ -85,4 +85,6 @@ For exploratory work, use a separate task when the answer will determine whether
 **Known limitations** — If the task leaves a workaround, temporary asset, or deferred issue, record who or what it affects and what should trigger a revisit. Link to the owning task or decision when it is tracked separately.
 
 **Handoff** — Keep the [handoff block](../AGENTS.md#handoff) current during longer tasks and when passing unfinished work to another agent or session.
+
+**Scheduled work** — For scheduled or unattended runs, follow the [scheduling guidance](../AGENTS.md#scheduling-and-unattended-work) and link the end-of-run status report here if it lives in a separate file.
 ```
