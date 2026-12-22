@@ -4,6 +4,13 @@ Use these entries to decide which changes to apply to an existing game. See [how
 
 ## Recent changes
 
+- Record [Git as a permanent toolchain component](AGENTS.md#version-control-and-test-passes). When adopting this guidance, confirm the developer's approval for the receiving project.
+<!--
+GAME-009 · Permanent Git approval. Status: Done.
+Acceptance: Allow routine Git use without repeated software approval and preserve task-specific permissions.
+Verification: Reviewed the approval scope on main at a87a624 and checked the Git version, links and whitespace.
+-->
+
 - [Plan time-budgeted runs](AGENTS.md#choose-the-run-type) with independent continuation checks, repeated development cycles, explicit early-stop criteria and an end-of-run time and coverage report.
 <!--
 GAME-008 · Prevent premature completion of time-budgeted runs. Status: Done.

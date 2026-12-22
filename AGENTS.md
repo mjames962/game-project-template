@@ -45,6 +45,8 @@ If a request depends on an assumption that conflicts with the current build, con
 
 ## Version control and test passes
 
+Git is permanently approved as part of the [project toolchain](#software-access-and-approvals). Use it for authorized project work without requesting software approval again. This covers status, diffs, history, branches, worktrees, staging, commits and remote operations within the task's scope. The approval does not itself authorize publishing changes, rewriting shared history or discarding another contributor's work.
+
 - Before editing, check the current branch or worktree, the base revision, and any existing changes. Preserve other contributors' edits, coordinate overlapping work, and keep commits focused with messages that describe the change. Get the developer's approval before rewriting shared history or discarding someone else's work.
 - Give each test pass a stable, descriptive ID tied to its task, such as `GAME-014-pass-02-short-dash`. Keep code variants on separate branches or in separate worktrees when they need to coexist. Give asset variants distinct paths or revision IDs and record which variant the scene or build uses.
 - For local testing, keep the latest verified playable build and the previous verified build by default. Preserve any additional baselines explicitly selected for comparison. Verify a replacement before retiring older builds. Follow the [retention and cleanup guidance](docs/TESTING.md#closing-and-retaining-test-passes) when rotating builds and periodically reviewing duplicate assets and installer archives.
@@ -111,7 +113,7 @@ Prepare the candidate from the recorded revision using the documented production
 
 | Software | Approved purpose and access scope | Approved by and date | Duration or status |
 | --- | --- | --- | --- |
-| [Git for Windows 2.56.1.2](https://github.com/git-for-windows/git/releases/tag/v2.56.1.windows.2) | Install, inspect this repository and commit outstanding changes locally. Git is GPL-2.0, local use only, no redistribution. | Developer, 2026-12-22 | This installation and commit pass |
+| Git, including [Git for Windows](https://github.com/git-for-windows/git/releases/tag/v2.56.1.windows.2) | Version control for this repository, its worktrees and configured remotes. Installed version 2.56.1.windows.2, GPL-2.0, no redistribution. | Developer, 2026-12-22 | Permanent until revoked |
 
 ## Scheduling and unattended work
 
