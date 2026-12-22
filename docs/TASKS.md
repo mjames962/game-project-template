@@ -53,6 +53,14 @@ Use this starter task when a release is planned. The criteria below apply to Ste
 
 **Verification** — Pending an authorized release candidate.
 
+## GAME-010 · Clarify decision timing for unattended work
+
+- **Status** — Done
+- **Scope** — Clarify the [return-time rules](../AGENTS.md#defer-decisions-until-the-developer-returns) and scheduled task records.
+- [x] Require the specified return date, time and named zone in the task, handoff and every prompt. Preserve the run's hard stop independently of the return time.
+- [x] Make routine decisions within scope, defer only decisions requiring the developer, and continue independent work while preserving approval requirements and immediate incident reporting.
+- **Verification** — Reviewed the documentation edits on main `96d1366`. Confirmed identical return-time rules across the template and game and inspected the scheduled-work blocks and approval references. Walked through routine tuning, an unresolved design choice with independent work available, and a report due before the developer returns. `git diff --check` passed for the documentation edits. Codex assisted with drafting and verification of the internal guidance.
+
 ## Adding a task
 
 Copy this block. Use criteria that someone can check through a test, a playthrough, or inspection of the deliverable.
@@ -86,5 +94,5 @@ For exploratory work, use a separate task when the answer will determine whether
 
 **Handoff** — Keep the [handoff block](../AGENTS.md#handoff) current during longer tasks and when passing unfinished work to another agent or session. For a [budget-related pause](../AGENTS.md#work-within-the-available-budget), record the warning or limit and the reset time if known.
 
-**Scheduled work** — Follow the [scheduling guidance](../AGENTS.md#scheduling-and-unattended-work). Record the run type, scope, budget, dates and time zone. For time-budgeted work, list start, continuation triggers, wrap-up, report time and hard stop. Keep a cycle log and link the handoff and final report. Explain any unused time.
+**Scheduled work** — Follow the [scheduling guidance](../AGENTS.md#scheduling-and-unattended-work). Record the run type, scope, budget, dates and time zone. For unattended work, include the developer's specified return date, time and named time zone in the task, handoff and every scheduled prompt. Record any queued decisions in the handoff. For time-budgeted work, list start, continuation triggers, wrap-up, report time and hard stop. Keep a cycle log and link the handoff and final report. Explain any unused time.
 ```
