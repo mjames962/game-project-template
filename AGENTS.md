@@ -31,7 +31,7 @@ For game work with independent assignments, delegate by default and run assignme
 3. Implement within the task's scope, or review the implementation against the same criteria. Check the behavior through the normal player or developer workflow where practical.
 4. Record [verification evidence](docs/TESTING.md#recording-evidence) in the task when updating project files. Record unverified criteria and their blockers. A read-only review reports this evidence in its findings.
 5. Update the design alongside any change to intended behavior. Use **Current build** and **Planned** labels in design sections that mix the two. Keep play instructions in the player guide and record the rationale for lasting choices in decision records.
-6. Mark the task done once its acceptance criteria are verified. Publish player-facing docs with the implementation they describe. For a docs-only commit or pull request, verify descriptions of playable behavior and commands against the destination branch and what the change will include.
+6. Mark the task done once its acceptance criteria are verified. For [time-budgeted work](#choose-the-run-type), continue the run across completed tasks. Publish player-facing docs with the implementation they describe. For a docs-only commit or pull request, verify descriptions of playable behavior and commands against the destination branch and what the change will include.
 
 ### Work within the available budget
 
@@ -111,6 +111,7 @@ Prepare the candidate from the recorded revision using the documented production
 
 | Software | Approved purpose and access scope | Approved by and date | Duration or status |
 | --- | --- | --- | --- |
+| [Git for Windows 2.56.1.2](https://github.com/git-for-windows/git/releases/tag/v2.56.1.windows.2) | Install, inspect this repository and commit outstanding changes locally. Git is GPL-2.0, local use only, no redistribution. | Developer, 2026-12-22 | This installation and commit pass |
 
 ## Scheduling and unattended work
 
@@ -120,6 +121,33 @@ Prepare the candidate from the recorded revision using the documented production
 - Explain any proposed OS setting change, its effect, and how it can be restored. Get the developer's approval before making it. Record the original and temporary values and verify the new settings before the run. After the run ends, report any changed settings and ask whether to restore them. Restore and verify them once the developer approves, including when the run ended early.
 - While the developer is away, defer only critical decisions that require their input or approval, such as resolving unclear design intent or authorizing an irreversible change. Make routine, reversible decisions within the agreed scope and continue all independent work and verification. In the status report, record each deferred decision, why it needs the developer, and what depends on it.
 - Save a [handoff](#handoff) before starting and update it at meaningful checkpoints. When the run ends, including when it is blocked or interrupted, write a status report in the owning task and link it in the completion message. Include the actual run times and time zone, what was completed, deliverable links and repository status, verification results, unfinished work or decisions, and the next step. Include any OS setting changes and their restoration status.
+
+### Choose the run type
+
+Record the run type in the task and in every scheduled prompt. Follow the developer's stated intent. Treat “finish this build by 09:00” as **deadline-based** and “work on this overnight until 09:00” as **time-budgeted**. Clarify genuinely ambiguous requests before scheduling.
+
+- **Deadline-based** — Finish when the deliverable and its acceptance checks are complete. Report the result by the deadline.
+- **Time-budgeted** — Use the agreed working window for productive work within scope. Record the start, wrap-up time, report time and hard stop, with dates and named time zone. Reserve enough time for verification, delivery and reporting. Track the run separately from individual tasks, which can close as their criteria are met.
+
+### Schedule independent continuation checkpoints
+
+For time-budgeted runs, automatically schedule a start, independent continuation checks, wrap-up and a final report unless the developer specifies a different plan. Use hourly checks by default for overnight work. Adjust the interval to the window and budget. For a run ending at 09:00, for example, check hourly through 07:00, wrap up at 08:00 and report by 08:45. Use one-time triggers for a single night. Verify the scheduled times and record the triggers in the task. If the scheduler cannot support independent checks, disclose the recovery gap and use the available checkpoint mechanism.
+
+Each continuation must be able to resume after the previous turn ends. Include the task ID, scope, repository, handoff location, time zone, boundaries and budget in each prompt. Require the following checks even if the previous turn reported completion.
+
+1. Check the actual time and any cancellation first. Never start or resume work at or after the hard stop. From wrap-up onward, limit work to verification, safe shutdown, delivery and reporting. Respect valid early stops and recheck temporary blockers before resuming.
+2. Read the latest handoff, inspect the worktree and check for active workers. Coordinate with an active run to avoid duplicate work. If idle, independently compare the developer's goals with the actual result and remaining opportunities. A completed subtask or previous success message alone cannot cancel the window.
+3. Resume the highest-value authorized work. Keep the next checkpoint available if a turn ends or a temporary limit interrupts work. At wrap-up, stop starting features and bring delegated work to a close. Finish the report and stop all run activity before the hard stop.
+
+### Repeat the development cycle
+
+During a time-budgeted run, repeat this cycle until wrap-up. Choose a useful improvement, implement it, verify it through the normal workflow, then critically review the result. Check what passing tests missed, including incomplete interactions, failure paths, usability and recovery. Reprioritize the remaining opportunities, save evidence and the next action in the [handoff](#handoff), and begin the next cycle. Completing the original list, producing a build or passing all tests triggers this review.
+
+### Early stops and accountability
+
+Before wrap-up, stop only on developer cancellation, an exhausted or insufficient [available budget](#work-within-the-available-budget), a genuine blocker that prevents all productive authorized work, or an independent review finding no meaningful work left in scope. For the last case, request a separate reviewer to check the goals, evidence and remaining opportunities. If unavailable, use the next independent continuation for that review. Record the finding and alternatives considered. Avoid busywork, unauthorized scope expansion and spending usage merely to fill time.
+
+Keep a brief cycle log with start and finish times, outcomes and interruptions. In the end-of-run report include planned and actual working periods, completed cycle count, usage or capacity limits, changes, verification results, untested areas and remaining opportunities. Account for any unused working time, including early stops and gaps between turns. Distinguish reserved wrap-up time from idle time. Label estimates and unknowns. If interrupted, save the reason and remaining window in the handoff and complete the report at the next authorized opportunity.
 
 ## Handoff
 

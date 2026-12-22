@@ -86,5 +86,5 @@ For exploratory work, use a separate task when the answer will determine whether
 
 **Handoff** — Keep the [handoff block](../AGENTS.md#handoff) current during longer tasks and when passing unfinished work to another agent or session. For a [budget-related pause](../AGENTS.md#work-within-the-available-budget), record the warning or limit and the reset time if known.
 
-**Scheduled work** — Follow the [scheduling guidance](../AGENTS.md#scheduling-and-unattended-work). Record any run budget and link the saved handoff or end-of-run report if it lives in a separate file.
+**Scheduled work** — Follow the [scheduling guidance](../AGENTS.md#scheduling-and-unattended-work). Record the run type, scope, budget, dates and time zone. For time-budgeted work, list start, continuation triggers, wrap-up, report time and hard stop. Keep a cycle log and link the handoff and final report. Explain any unused time.
 ```

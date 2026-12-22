@@ -4,6 +4,16 @@ Use these entries to decide which changes to apply to an existing game. See [how
 
 ## Recent changes
 
+- [Plan time-budgeted runs](AGENTS.md#choose-the-run-type) with independent continuation checks, repeated development cycles, explicit early-stop criteria and an end-of-run time and coverage report.
+<!--
+GAME-008 · Prevent premature completion of time-budgeted runs. Status: Done.
+Acceptance: Distinguish deadlines and working windows, define recovery checks,
+repeat useful work, limit early stops and account for unused time.
+Verification: Local main at c8b9db7. Walked through early completion, idle recovery,
+active work, temporary limits and late triggers. PowerShell checked the new
+headings, links, task fields and policy consistency. No live run scheduled.
+-->
+
 - Account for the [available budget](AGENTS.md#work-within-the-available-budget) on every task. Checkpoint longer work and save a handoff before a limit interrupts unfinished work.
 <!--
 GAME-007 · Document budget-aware scheduled handoffs. Status: Done.
