@@ -4,6 +4,8 @@ Use these entries to decide which changes to apply to an existing game. See [how
 
 ## Recent changes
 
+- [Keep commits focused and self-contained](AGENTS.md#version-control-and-test-passes) by staging only the intended edits, reviewing the staged diff, and checking links and dependencies against the destination revision.
+
 - Record [Git as a permanent toolchain component](AGENTS.md#version-control-and-test-passes). When adopting this guidance, confirm the developer's approval for the receiving project.
 <!--
 GAME-009 · Permanent Git approval. Status: Done.
