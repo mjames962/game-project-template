@@ -68,6 +68,13 @@ Use this starter task when a release is planned. The criteria below apply to Ste
 - **Acceptance** — Document staging only intended files and hunks, reviewing the staged diff, and checking links and dependencies on the intended base.
 - **Verification** — Reviewed the new instructions on template main at `3ec3b16`. Walked through a file containing unrelated edits and a documentation link pointing to an uncommitted change. Checked the staged diff and its whitespace. Codex assisted with internal documentation.
 
+## GAME-012 · Attribute commits to the maintainer
+
+- **Status** — Done
+- **Scope** — At the developer's request, rewrite `main` so commits link to their GitHub account under their username and private address.
+- **Acceptance** — Rewritten commits carry that identity and a Codex co-author line, file contents are unchanged, and cited hashes are updated.
+- **Verification** — Compared trees, dates and subjects of the 17 rewritten commits with the originals (identical) and updated the hashes cited in this file and the changelog. Claude Code performed the rewrite.
+
 ## Adding a task
 
 Copy this block. Use criteria that someone can check through a test, a playthrough, or inspection of the deliverable.
