@@ -10,11 +10,13 @@ Read this file at the start of any implementation or review. Use the table to fi
 | [Optional item and interaction catalogue](docs/catalogue/README.md) | Cross-system item uses, actions and related checks when the game uses a catalogue |
 | [Roadmap](docs/ROADMAP.md) | Milestone scope, sequencing, or completion criteria |
 | [Tasks](docs/TASKS.md) and [task files](docs/tasks/) | Task ownership, scope, status, acceptance criteria, verification, or the template for adding a task |
-| [Testing](docs/TESTING.md) | Which shared checks to run and what each kind of verification establishes |
+| [Testing](docs/TESTING.md) | Which shared checks to run, what verification establishes, and how to compare test passes and retain builds |
 | [Decision records](docs/decisions/) | The rationale or constraints behind a lasting choice |
+| [Scheduling](docs/SCHEDULING.md) | Scheduled, overnight or unattended runs |
+| [Release](docs/RELEASE.md) | Release candidates, Steam integration and storefront disclosure |
 | This file | Repository workflow and verification commands |
 
-Consult the relevant project docs for design decisions. Agents must not make design decisions on their own. If the intended behavior is unclear, missing, or disputed after checking the docs, ask the user to clarify before proceeding with the affected work. During unattended work, follow the [return-time rules](#defer-decisions-until-the-developer-returns). Record the clarified decision in the document that owns it.
+Consult the relevant project docs for design decisions. Agents must not make design decisions on their own. If the intended behavior is unclear, missing, or disputed after checking the docs, ask the user to clarify before proceeding with the affected work. During unattended work, follow the [return-time rules](docs/SCHEDULING.md#defer-decisions-until-the-developer-returns). Record the clarified decision in the document that owns it.
 
 Verify that relevant docs accurately describe the game and clearly identify planned behavior. When you find an inconsistency, check the game and the documented intent. Correct stale or inaccurate docs and fix implementation that diverges from confirmed intent when the fix is in scope. Report inconsistencies you cannot fix within the scope of the task, including during read-only reviews.
 
@@ -24,7 +26,7 @@ Use the catalogue when item uses or interacting systems become difficult to trac
 
 ## Make a change or run a review
 
-For game work with independent assignments, delegate by default and run assignments in parallel where practical. Handle small edits and tightly coupled changes directly. For each delegate, specify the scope, files they own and expected verification. [Choose the provider, model and reasoning effort](#choose-models-and-reviewers) for each assignment. The lead coordinates shared dependencies, integrates the work and verifies the combined result.
+Do the work directly unless delegating clearly saves time or adds a needed check. Delegation uses extra budget. Run independent assignments in parallel where practical. For each delegate, specify the scope, files they own and expected verification. [Choose the provider, model and reasoning effort](#choose-models-and-reviewers) for each assignment. The lead coordinates shared dependencies, integrates the work and verifies the combined result.
 
 ### Choose models and reviewers
 
@@ -33,12 +35,12 @@ For game work with independent assignments, delegate by default and run assignme
 - Review consequential changes with a model from a different provider than the author's when one is available, to catch what the author may have missed. Small, low-risk edits do not need a separate review. Give the reviewer the requirements and the change, not the author's conclusions. The lead checks each finding before acting on it. If no other provider is available, say so and use the best reviewer there is.
 - Record the providers and models used for delegated work and reviews with the task's verification evidence.
 
-1. Find the task by ID, its file name in [docs/tasks/](docs/tasks/), and [claim it](docs/TASKS.md#ownership). For new project work, create a task with a clear outcome and observable acceptance criteria. For a read-only review, use an existing task or identify the relevant design sections in the review.
+1. Find the task by ID, its file name in [docs/tasks/](docs/tasks/), and [claim it](docs/TASKS.md#ownership). For new project work, create a task with a clear outcome and observable acceptance criteria. Small fixes that do not change behavior, such as typos and broken links, need no task file. For a read-only review, use an existing task or identify the relevant design sections in the review.
 2. Read the relevant design and decision records. Use the task's verification commands and the baseline checks below where applicable.
 3. Implement within the task's scope, or review the implementation against the same criteria. Check the behavior through the normal player or developer workflow where practical.
 4. Record [verification evidence](docs/TESTING.md#recording-evidence) in the task when updating project files. Record unverified criteria and their blockers. A read-only review reports this evidence in its findings.
 5. Update the design alongside any change to intended behavior. Use **Current build** and **Planned** labels in design sections that mix the two. Keep play instructions in the player guide and record the rationale for lasting choices in decision records.
-6. Mark the task done once its acceptance criteria are verified. For [time-budgeted work](#choose-the-run-type), continue the run across completed tasks. Publish player-facing docs with the implementation they describe. For a docs-only commit or pull request, verify descriptions of playable behavior and commands against the destination branch and what the change will include.
+6. Mark the task done once its acceptance criteria are verified. For [time-budgeted work](docs/SCHEDULING.md#choose-the-run-type), continue the run across completed tasks. Publish player-facing docs with the implementation they describe. For a docs-only commit or pull request, verify descriptions of playable behavior and commands against the destination branch and what the change will include.
 
 ### Work within the available budget
 
@@ -60,12 +62,8 @@ Git is part of the expected [project toolchain](#software-access-and-approvals) 
 - Stage only the files and hunks that belong to the commit. Use `git add -p` when a file contains both in-scope and unrelated edits. Leave unrelated work and existing staged changes intact.
 - Before committing, review `git diff --cached` to confirm the staged content matches the intended scope. Run `git diff --cached --check` for whitespace errors.
 - Verify that the proposed commit works with the destination branch and any earlier commits it depends on. Check that referenced files, documentation links and required changes are present in that combined revision. For behavior changes, verify from that revision when unrelated local edits could affect the result.
-- Give each test pass a stable, descriptive ID tied to its task, such as `player-dash-pass-02-short`. Keep code variants on separate branches or in separate worktrees when they need to coexist. Give asset variants distinct paths or revision IDs and record which variant the scene or build uses.
-- For local testing, keep the latest verified playable build and the previous verified build by default. Preserve any additional baselines explicitly selected for comparison. Verify a replacement before retiring older builds. Follow the [retention and cleanup guidance](docs/TESTING.md#closing-and-retaining-test-passes) when rotating builds and periodically reviewing duplicate assets and installer archives.
-- In the owning [task record](docs/TASKS.md#adding-a-task), record each pass's baseline, what changed, and the exact code revision, asset revisions, or build tested. If a pass uses uncommitted edits, identify the worktree and the edits. Record how to run or select the pass, its results, and its status. Use the pass ID in feedback and handoffs.
-- Before running a comparison, record the question it should answer and what result would justify adopting the pass. Confirm the active build, rules, and asset versions that affect the test, and record what was actually used with the result. Keep relevant test conditions consistent across variants. If several changes are tested together, record which conclusions the comparison supports and which would need a separate test.
+- Before creating, comparing or retiring test passes or local builds, follow the [test pass guidance](docs/TESTING.md#test-passes). Verify a replacement before retiring an older build.
 - Keep experimental changes isolated during [whitebox playtesting](docs/TESTING.md#whitebox-playtesting). Get explicit developer approval before integrating any of those changes into the main game. Record the approved pass and scope in the owning task.
-- When the developer selects a pass, record the decision and verify that the active scene or build uses the selected versions. Mark the other passes as retained for comparison, superseded, or archived so the next agent can tell which version to use.
 
 ## Code quality and performance
 
@@ -98,22 +96,14 @@ When creating or updating an exported asset, record the editable source and revi
 - If you are unsure how to handle personal data, consult the [EU General Data Protection Regulation (GDPR)](https://eur-lex.europa.eu/legal-content/ENG/ALL/?uri=celex%3A32016R0679) and the [European Commission's GDPR guidance](https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/principles-gdpr_en). If the permitted purpose, access, sharing, or retention remains unclear, pause that part of the task and ask the user to clarify.
 - If personal data or credentials may have been exposed, pause further sharing and promptly alert the user. Report what category of data was involved and where it appeared without reproducing the sensitive contents.
 
-## Release candidate verification
+## Release and storefront
 
-Prepare the candidate from the recorded revision using the documented production process. Where applicable, install or unpack the actual package in a clean environment. Set up or launch the game as a player would using the supplied materials. Record the revision, package or build ID if applicable, test environment, and results in the release task.
-
-## Steam development and release
-
-- Steam is the template default for digital storefronts. The developer can choose a different distribution plan or leave release unplanned. Record that choice in the [game design](docs/GAME_DESIGN.md#project-overview) and adapt the [release verification task](docs/tasks/storefront-release-readiness.md) accordingly.
-- For a Steam-targeted game, consult the [Steamworks API overview](https://partner.steamgames.com/doc/sdk/api) when a feature could use Steam services. Assess the fit against the agreed design and record meaningful integration decisions in the owning task or decision record. Confirm design changes with the developer before adding a Steam dependency or changing the player experience.
-- For Steam publishing and integration, check the project's Steam Distribution Agreement and applicable partner and SDK terms. Check the [Steam Subscriber Agreement](https://store.steampowered.com/subscriber_agreement/) for player-facing Steam interactions and the [Steam Web API Terms of Use](https://steamcommunity.com/dev/apiterms) if using that API. Ask the developer for access or clarification when terms are unavailable or unclear. Leave agreement acceptance to the authorized publisher.
-- For Steam release work, use Valve's current [store presence and build review checklist](https://partner.steamgames.com/doc/store/review_process) and record results and open items in the release verification task.
+Before preparing a release candidate, storefront materials or Steam integration, follow the [release checks](docs/RELEASE.md). Leave agreement acceptance and store submission to the authorized publisher. Confirm design changes with the developer before adding a Steam dependency.
 
 ## AI content and storefront disclosure
 
 - Record AI contributions in the owning task or a linked asset record as the work happens. Identify the asset or feature, tool and model or version where known, how AI contributed, relevant input sources and usage terms, and whether the output is local-only, intended for the release or store materials, or generated during play.
-- Verify disclosures against the actual release candidate and store materials using the chosen storefront's current official policy. If the developer changes storefronts, update the release verification task and reassess the recorded uses against the new storefront's policy. Recheck disclosures when the release content changes. Leave submission to the authorized publisher.
-- For Steam, follow the [Steamworks Content Survey](https://partner.steamgames.com/doc/gettingstarted/contentsurvey). Disclose pre-generated AI-assisted content that ships and is consumed by players. Disclose live AI generation and describe the safeguards against illegal output. Track internal-only uses separately so the publisher can distinguish development tooling from content players encounter. Apply the project's licensing and personal data rules to both.
+
 
 ## Software access and approvals
 
@@ -129,45 +119,7 @@ Prepare the candidate from the recorded revision using the documented production
 
 ## Scheduling and unattended work
 
-- Record the task ID, scope, start time, and any recurrence or stopping condition in the task. Use the developer's local time by default and ask whether they prefer another time zone. If their local zone is unclear, ask which one to use. Confirm the scheduled date, time, and named zone. For recurring work, keep the requested local time across daylight saving changes where the scheduler supports it.
-- Account for the [available budget](#work-within-the-available-budget) when planning the run.
-- Before a long run, inspect the relevant OS settings on the machine that will execute it. Check sleep and hibernation, laptop lid behavior and power source where applicable, pending or scheduled restarts, and whether the work can continue if the session locks or signs out. Consider the expected run window. If a setting cannot be checked or an interruption could still occur, record the uncertainty and checkpoint the work so it can resume.
-- Explain any proposed OS setting change, its effect, and how it can be restored. Get the developer's approval before making it. Record the original and temporary values and verify the new settings before the run. After the run ends, report any changed settings and request any outstanding restoration decision under the [return-time rules](#defer-decisions-until-the-developer-returns). Restore and verify them once the developer approves, including when the run ended early.
-- Save a [handoff](#handoff) before starting and update it at meaningful checkpoints. When the run ends, including when it is blocked or interrupted, write a status report in the owning task and link it in the completion message. Include the actual run times and time zone, what was completed, deliverable links and repository status, verification results, unfinished work or decisions, and the next step. Include any OS setting changes and their restoration status.
-
-### Defer decisions until the developer returns
-
-- Record the developer's specified return date, time and named time zone in the task, handoff and every scheduled prompt, including continuations. Keep this time separate from the deadline, wrap-up, report time and hard stop, even if they coincide. If the return time is unknown, record that and hold decision requests until the developer is available.
-- Make routine, reversible decisions within the agreed scope as you go. A decision is critical when an agreed outcome or consequential action still requires the developer's judgment or explicit approval after checking the project docs, existing authorization and available alternatives. Examples include unresolved design intent that affects the agreed outcome and an irreversible action that requires approval. Use an authorized alternative when it meets the goal. Skip optional steps that would require new approval.
-- Queue only critical decisions in the handoff. Record the decision, why it needs the developer, the available options and what depends on it. Pause the affected work and continue all independent authorized work and verification. Apply this timing to clarification and approval requests throughout these instructions, including software access and OS changes or restoration. Follow any immediate incident reporting requirements.
-- Raise queued decisions at or after the specified return time. An earlier status report may list them for information. If the run ends first, leave the requests in the handoff for the next authorized follow-up. Explicit approval is still required where applicable, and the run's stopping conditions still apply.
-
-### Choose the run type
-
-Record the run type in the task and in every scheduled prompt. Follow the developer's stated intent. Treat “finish this build by 09:00” as **deadline-based** and “work on this overnight until 09:00” as **time-budgeted**. Clarify genuinely ambiguous requests before scheduling.
-
-- **Deadline-based** — Finish when the deliverable and its acceptance checks are complete. Report the result by the deadline.
-- **Time-budgeted** — Use the agreed working window for productive work within scope. Record the start, wrap-up time, report time and hard stop, with dates and named time zone. Reserve enough time for verification, delivery and reporting. Track the run separately from individual tasks, which can close as their criteria are met.
-
-### Schedule independent continuation checkpoints
-
-For time-budgeted runs, automatically schedule a start, independent continuation checks, wrap-up and a final report unless the developer specifies a different plan. Use hourly checks by default for overnight work. Adjust the interval to the window and budget. For a run ending at 09:00, for example, check hourly through 07:00, wrap up at 08:00 and report by 08:45. Use one-time triggers for a single night. Verify the scheduled times and record the triggers in the task. If the scheduler cannot support independent checks, disclose the recovery gap and use the available checkpoint mechanism.
-
-Each continuation must be able to resume after the previous turn ends. Include the task ID, scope, repository, handoff location, time zone, boundaries and budget in each prompt. Require the following checks even if the previous turn reported completion.
-
-1. Check the actual time and any cancellation first. Never start or resume work at or after the hard stop. From wrap-up onward, limit work to verification, safe shutdown, delivery and reporting. Respect valid early stops and recheck temporary blockers before resuming.
-2. Read the latest handoff, inspect the worktree and check for active workers. Coordinate with an active run to avoid duplicate work. If idle, independently compare the developer's goals with the actual result and remaining opportunities. A completed subtask or previous success message alone cannot cancel the window.
-3. Resume the highest-value authorized work. Keep the next checkpoint available if a turn ends or a temporary limit interrupts work. At wrap-up, stop starting features and bring delegated work to a close. Finish the report and stop all run activity before the hard stop.
-
-### Repeat the development cycle
-
-During a time-budgeted run, repeat this cycle until wrap-up. Choose a useful improvement, implement it, verify it through the normal workflow, then critically review the result. Check what passing tests missed, including incomplete interactions, failure paths, usability and recovery. Reprioritize the remaining opportunities, save evidence and the next action in the [handoff](#handoff), and begin the next cycle. Completing the original list, producing a build or passing all tests triggers this review.
-
-### Early stops and accountability
-
-Before wrap-up, stop only on developer cancellation, an exhausted or insufficient [available budget](#work-within-the-available-budget), a genuine blocker that prevents all productive authorized work, or an independent review finding no meaningful work left in scope. For the last case, request a separate reviewer to check the goals, evidence and remaining opportunities. If unavailable, use the next independent continuation for that review. Record the finding and alternatives considered. Avoid busywork, unauthorized scope expansion and spending usage merely to fill time.
-
-Keep a brief cycle log with start and finish times, outcomes and interruptions. In the end-of-run report include planned and actual working periods, completed cycle count, usage or capacity limits, changes, verification results, untested areas and remaining opportunities. Account for any unused working time, including early stops and gaps between turns. Distinguish reserved wrap-up time from idle time. Label estimates and unknowns. If interrupted, save the reason and remaining window in the handoff and complete the report at the next authorized opportunity.
+Before scheduling, starting or resuming an unattended run, follow the [scheduling guidance](docs/SCHEDULING.md). Get the developer's approval before changing OS settings. Never work past a run's hard stop.
 
 ## Handoff
 

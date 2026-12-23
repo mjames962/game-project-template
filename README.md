@@ -15,7 +15,7 @@ A starter documentation set for planning, building, and reviewing a game in a sh
 
 For games with many item uses or interacting systems, consider the [optional item and interaction catalogue](docs/catalogue/README.md). Leave it empty until it helps. The examples add no game requirements.
 
-Keep this project as the reusable master copy. Record each game's design, tasks, and verification in that game's own repository.
+Keep this project as the reusable master copy. Its own approvals are in [MAINTENANCE.md](MAINTENANCE.md). Record each game's design, tasks, and verification in that game's own repository.
 
 Keep the files copied into new games limited to reusable guidance and clearly labeled starter examples. Record template maintenance work, verification results, and one-time approvals in the template repository's history or maintenance records outside the files copied to new games.
 
