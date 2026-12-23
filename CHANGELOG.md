@@ -4,6 +4,8 @@ Use these entries to decide which changes to apply to an existing game. See [how
 
 ## Recent changes
 
+- Add guidance on [organizing files](AGENTS.md#organizing-files) for any engine or toolchain. Feature and trial notes go in `docs/features/`. Existing games can move their notes, or record where they keep them.
+
 - Shorten AGENTS.md by moving [scheduling](docs/SCHEDULING.md), [release](docs/RELEASE.md) and [test pass](docs/TESTING.md#test-passes) rules into documents read when needed. Copy these files with the new AGENTS.md. Agents now delegate only when it helps, small fixes need no task file, and hourly continuation checks run only on request.
 
 - Keep [one file per task](docs/TASKS.md) in `docs/tasks/`, named after its outcome, with an owner. Existing games can keep their current IDs as file names or leave completed records where they are; update links to any task you move.

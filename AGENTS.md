@@ -65,6 +65,14 @@ Git is part of the expected [project toolchain](#software-access-and-approvals) 
 - Before creating, comparing or retiring test passes or local builds, follow the [test pass guidance](docs/TESTING.md#test-passes). Verify a replacement before retiring an older build.
 - Keep experimental changes isolated during [whitebox playtesting](docs/TESTING.md#whitebox-playtesting). Get explicit developer approval before integrating any of those changes into the main game. Record the approved pass and scope in the owning task.
 
+## Organizing files
+
+- Follow the engine's or toolchain's conventions first.
+- Group files by the feature or area they belong to when a folder becomes hard to scan. Keep files that change together close to each other.
+- Keep project-wide documents directly in `docs/`, and notes about a single feature or trial in `docs/features/`.
+- Record where new files belong when you add or reorganize a folder.
+- Move files as their own task. Use the engine's tools where moving by hand can break references, then check links and paths and run the affected tests. Don't reorganize as part of an unrelated task.
+
 ## Code quality and performance
 
 - Prefer simple, readable implementations with clear responsibilities and data ownership. Reuse existing code where it fits, and structure changes so foreseeable growth or new features can be handled without rewriting unrelated systems. Add abstractions when they solve a concrete need.
