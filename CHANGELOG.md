@@ -4,6 +4,20 @@ Use these entries to decide which changes to apply to an existing game. See [how
 
 ## Recent changes
 
+- [Choose providers, models and reviewers](AGENTS.md#choose-models-and-reviewers) to suit each assignment, with cross-provider review of consequential changes where available.
+<!--
+GAME-014 · Model and reviewer selection. Status: Done.
+Acceptance: Cover provider, model and effort choice, enabled providers, shared data, budget and cross-provider review.
+Verification: Reviewed the guidance against the existing approval, security and budget rules and checked the links.
+-->
+
+- [Attribute commits](AGENTS.md#version-control-and-test-passes) to the responsible developer's private GitHub identity and record the AI tool and model in a co-author trailer.
+<!--
+GAME-013 · Default commit attribution. Status: Done.
+Acceptance: Cover developer identity, private email, missing configuration and AI co-author trailers.
+Verification: Reviewed the guidance against this repository's configuration and checked the links.
+-->
+
 - [Keep commits focused and self-contained](AGENTS.md#version-control-and-test-passes) by staging only the intended edits, reviewing the staged diff, and checking links and dependencies against the destination revision.
 
 - Record [Git as a permanent toolchain component](AGENTS.md#version-control-and-test-passes). When adopting this guidance, confirm the developer's approval for the receiving project.
