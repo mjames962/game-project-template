@@ -59,6 +59,7 @@ The developer's approval of Git for this template repository (2026-12-22,
 permanent until revoked) still applies here and is recorded only in this note.
 Verification: Checked that the toolchain sentence and table row agree.
 -->
+<!--
 GAME-009 · Permanent Git approval. Status: Done.
 Acceptance: Allow routine Git use without repeated software approval and preserve task-specific permissions.
 Verification: Reviewed the approval scope on main at b095ee4 and checked the Git version, links and whitespace.
@@ -143,5 +144,5 @@ their headings, and git diff --check passed. This template has no playable build
 - Define milestone scope boundaries, time-box exploratory tasks, capture regression checks, and record what should trigger a review of known limitations.
 - Add a test index with separate smoke, multiplayer, and packaging checks. Label the evidence from each kind of run.
 - Record how to rebuild retained test passes and how to identify the exact package used in an external playtest.
-- Keep the starter milestone and tasks optional. Use the active-task index to find ongoing work without copying template maintenance history.
+- Keep the starter milestone and tasks optional. Keep template maintenance history out of the game's tasks.
 - Document accessibility questions, compatibility checks for existing saves and settings, and verification from editable asset through packaged build.
