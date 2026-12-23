@@ -52,7 +52,7 @@ If a request depends on an assumption that conflicts with the current build, con
 
 ## Version control and test passes
 
-Git is permanently approved as part of the [project toolchain](#software-access-and-approvals). Use it for authorized project work without requesting software approval again. This covers status, diffs, history, branches, worktrees, staging, commits and remote operations within the task's scope. The approval does not itself authorize publishing changes, rewriting shared history or discarding another contributor's work.
+Git is part of the expected [project toolchain](#software-access-and-approvals) but needs the developer's approval in each project. While its entry there is pending, ask before using it, then record who approved it, the date and the duration. Once approved, use it for authorized project work without asking again. The approval covers status, diffs, history, branches, worktrees, staging, commits and remote operations within the task's scope. The approval does not itself authorize publishing changes, rewriting shared history or discarding another contributor's work.
 
 - Before editing, check the current branch or worktree, the base revision, and any existing changes. Preserve other contributors' edits, coordinate overlapping work, and keep commits focused with messages that describe the change. Get the developer's approval before rewriting shared history or discarding someone else's work.
 - Commit under the identity of the developer responsible for the work, using the name they choose and their private GitHub address (`ID+username@users.noreply.github.com`). Before the first commit in a clone, check `git config user.name` and `git config user.email`. If either is missing or names a tool or another person, ask the developer and set it for that repository. Never commit a personal email address unless the developer asks for it.
@@ -125,7 +125,7 @@ Prepare the candidate from the recorded revision using the documented production
 
 | Software | Approved purpose and access scope | Approved by and date | Duration or status |
 | --- | --- | --- | --- |
-| Git, including [Git for Windows](https://github.com/git-for-windows/git/releases/tag/v2.56.1.windows.2) | Version control for this repository, its worktrees and configured remotes. Installed version 2.56.1.windows.2, GPL-2.0, no redistribution. | Developer, 2026-12-22 | Permanent until revoked |
+| [Git](https://git-scm.com/), including Git for Windows | Version control for this repository, its worktrees and configured remotes. GPL-2.0, no redistribution. | _Pending_ | Pending developer approval |
 
 ## Scheduling and unattended work
 

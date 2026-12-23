@@ -44,8 +44,13 @@ an unresolved design choice and a report due before the developer returns.
 git diff --check passed. Codex assisted with drafting and verification.
 -->
 
-- Record [Git as a permanent toolchain component](AGENTS.md#version-control-and-test-passes). When adopting this guidance, confirm the developer's approval for the receiving project.
+- List [Git as part of the toolchain](AGENTS.md#version-control-and-test-passes), pending approval in each project. When adopting this guidance, keep any approval the receiving project has already recorded.
 <!--
+GAME-015 · Ship the Git approval as pending. Status: Done.
+The developer's approval of Git for this template repository (2026-12-22,
+permanent until revoked) still applies here and is recorded only in this note.
+Verification: Checked that the toolchain sentence and table row agree.
+-->
 GAME-009 · Permanent Git approval. Status: Done.
 Acceptance: Allow routine Git use without repeated software approval and preserve task-specific permissions.
 Verification: Reviewed the approval scope on main at b095ee4 and checked the Git version, links and whitespace.
