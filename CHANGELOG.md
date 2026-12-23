@@ -10,7 +10,7 @@ Use these entries to decide which changes to apply to an existing game. See [how
 <!--
 GAME-009 · Permanent Git approval. Status: Done.
 Acceptance: Allow routine Git use without repeated software approval and preserve task-specific permissions.
-Verification: Reviewed the approval scope on main at a87a624 and checked the Git version, links and whitespace.
+Verification: Reviewed the approval scope on main at b095ee4 and checked the Git version, links and whitespace.
 -->
 
 - [Plan time-budgeted runs](AGENTS.md#choose-the-run-type) with independent continuation checks, repeated development cycles, explicit early-stop criteria and an end-of-run time and coverage report.
@@ -18,7 +18,7 @@ Verification: Reviewed the approval scope on main at a87a624 and checked the Git
 GAME-008 · Prevent premature completion of time-budgeted runs. Status: Done.
 Acceptance: Distinguish deadlines and working windows, define recovery checks,
 repeat useful work, limit early stops and account for unused time.
-Verification: Local main at c8b9db7. Walked through early completion, idle recovery,
+Verification: Local main at bc55527. Walked through early completion, idle recovery,
 active work, temporary limits and late triggers. PowerShell checked the new
 headings, links, task fields and policy consistency. No live run scheduled.
 -->
@@ -28,7 +28,7 @@ headings, links, task fields and policy consistency. No live run scheduled.
 GAME-007 · Document budget-aware scheduled handoffs. Status: Done.
 Acceptance: Cover visible limits, unknown usage, and resuming paused work
 across routine and scheduled tasks, with lightweight handling of brief work.
-Verification: Inspected local edits on main at a66c5cf against these cases.
+Verification: Inspected local edits on main at ea6fb5f against these cases.
 Budget, scheduling and handoff links resolved and git diff --check passed.
 -->
 
@@ -37,7 +37,7 @@ Budget, scheduling and handoff links resolved and git diff --check passed.
 GAME-006 · Document build and variant retention. Status: Done.
 Acceptance: Define the default local build pair, limit extra test builds to
 active comparisons, and document safe retirement of superseded variants.
-Verification: Inspected the local edits on main at bc36a29. Confirmed the
+Verification: Inspected the local edits on main at a86bf5d. Confirmed the
 retention criteria and release exceptions, resolved all five affected links
 to their headings, and checked the four edited files for trailing whitespace
 and conflict markers with PowerShell. Git CLI was unavailable.
@@ -46,7 +46,7 @@ GAME-006 follow-up · Verify replacements and review storage. Done.
 Keep both verified builds if a candidate fails. Protect named baselines and
 check recoverability before clearing duplicate assets or installer archives.
 Codex assisted with template documentation only, using developer guidance.
-Local main bc36a29 with existing GAME-006 edits. PowerShell checked all seven
+Local main a86bf5d with existing GAME-006 edits. PowerShell checked all seven
 links to the retention and version control headings across the four edited
 files, the policy text, trailing whitespace and conflict markers.
 -->
@@ -56,7 +56,7 @@ files, the policy text, trailing whitespace and conflict markers.
 GAME-005 · Reusable item and interaction catalogue. Status: Done.
 Acceptance: Keep the starter inactive, support category lookup and stable IDs,
 and verify the optional checker with empty, populated and invalid examples.
-Verification: Local main at 8e8014b with uncommitted edits. Codex GPT-6.3
+Verification: Local main at f30bf60 with uncommitted edits. Codex GPT-6.3
 Astra adapted the developer's existing catalogue workflow and checker for
 reusable project documentation. Verified all five incoming links, the
 inactive index and a temporary copy using the gardening example (two
@@ -73,7 +73,7 @@ machine for interruptions, ask about restoring changed settings, continue
 independent work while deferring only critical decisions that need the
 developer, and report the outcome with enough detail to resume work.
 Verification: Inspected the guidance and both scheduling links in the main
-worktree based on d4b36e2. Checked that the decision rule preserves required
+worktree based on 55aa638. Checked that the decision rule preserves required
 approvals and directs independent work to continue. git diff --check passed.
 No run was scheduled.
 -->
@@ -83,7 +83,7 @@ GAME-003 · Document the whitebox playtest approval workflow. Status: Done.
 Acceptance: Explain isolation, require explicit developer approval before integration,
 and record how to verify the approved change in the main game.
 Verification: Inspected the local edits to AGENTS.md and docs/TESTING.md on main,
-based on d4b36e2. All three criteria were present, both cross-links resolved to
+based on 55aa638. All three criteria were present, both cross-links resolved to
 their headings, and git diff --check passed. This template has no playable build.
 -->
 - Select checks based on the change and affected behavior. Run the full suite when the project workflow or release criteria require it.
