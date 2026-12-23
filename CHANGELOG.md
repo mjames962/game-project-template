@@ -16,7 +16,7 @@ Use these entries to decide which changes to apply to an existing game. See [how
 
 - List [Git as part of the toolchain](AGENTS.md#version-control-and-test-passes), pending approval in each project. When adopting this guidance, keep any approval the receiving project has already recorded.
 
-- [Plan time-budgeted runs](docs/SCHEDULING.md#choose-the-run-type) with independent continuation checks, repeated development cycles, explicit early-stop criteria and an end-of-run time and coverage report.
+- [Plan time-budgeted runs](docs/SCHEDULING.md#choose-the-run-type) with optional continuation checks, repeated development cycles, explicit early-stop criteria and an end-of-run time and coverage report.
 
 - Account for the [available budget](AGENTS.md#work-within-the-available-budget) on every task. Checkpoint longer work and save a handoff before a limit interrupts unfinished work.
 

@@ -1,6 +1,6 @@
 # Tasks
 
-Each task has its own file in [tasks/](tasks/), which owns its owner, status, acceptance criteria and verification. This page explains how to work with them. It keeps no list of tasks, so people working on different tasks do not edit the same index.
+Each task has its own file in [tasks/](tasks/), which owns its owner, status, acceptance criteria and verification. This page explains how to work with them. It keeps no list of tasks, so people working on different tasks do not edit the same index. To find current work, search `tasks/` for the **In progress** and **Blocked** statuses.
 
 Name each file after its outcome in lowercase with hyphens, such as `short-dash.md`. The file name without `.md` is the task ID. Keep it stable once others refer to it. Link each task to its [milestone](ROADMAP.md) and relevant [design](GAME_DESIGN.md).
 
@@ -13,7 +13,7 @@ Name each file after its outcome in lowercase with hyphens, such as `short-dash.
 
 ## Ownership
 
-Before starting a task, check its **Owner** and current branches for work already in progress. Set the owner to the responsible developer's chosen name or username, including when an agent does the work. When others share the repository, push the claim before starting, with the developer's approval. Do not take over an owned task without agreement.
+Before starting a task, fetch if a remote exists, then check its **Owner** on the default branch and on remote branches. Set the owner to the responsible developer's chosen name or username, including when an agent does the work. When others share the repository, push the claim to the branch the team has agreed on before starting, with the developer's approval. Do not take over an owned task without agreement.
 
 ### GitHub issues
 
@@ -50,9 +50,9 @@ For exploratory work, use a separate task when the answer will determine whether
 
 **Verification** — Follow the [evidence guidance](../TESTING.md#recording-evidence). Record what was checked, the version, the result, and any pending criteria. Link prior results when they support the current change and explain why they apply.
 
-**Test passes** — Record each pass as the [test pass guidance](TESTING.md#test-passes) describes.
+**Test passes** — Record each pass as the [test pass guidance](../TESTING.md#test-passes) describes.
 
-**Closing test passes** — Record what the [retention guidance](TESTING.md#closing-and-retaining-test-passes) asks for.
+**Closing test passes** — Record what the [retention guidance](../TESTING.md#closing-and-retaining-test-passes) asks for.
 
 **Blockers** — Record what is blocked and what would unblock it.
 

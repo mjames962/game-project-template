@@ -28,19 +28,19 @@ Use the catalogue when item uses or interacting systems become difficult to trac
 
 Do the work directly unless delegating clearly saves time or adds a needed check. Delegation uses extra budget. Run independent assignments in parallel where practical. For each delegate, specify the scope, files they own and expected verification. [Choose the provider, model and reasoning effort](#choose-models-and-reviewers) for each assignment. The lead coordinates shared dependencies, integrates the work and verifies the combined result.
 
+1. Find the task by ID, its file name in [docs/tasks/](docs/tasks/), and [claim it](docs/TASKS.md#ownership). For new project work, create a task with a clear outcome and observable acceptance criteria. Small fixes that do not change behavior, such as typos and broken links, need no task file. Put the check you ran in the commit message or completion summary. The co-author trailer is enough AI record unless the fix changes shipped content. For a read-only review, use an existing task or identify the relevant design sections in the review.
+2. Read the relevant design and decision records. Use the task's verification commands and the baseline checks below where applicable.
+3. Implement within the task's scope, or review the implementation against the same criteria. Check the behavior through the normal player or developer workflow where practical.
+4. Record [verification evidence](docs/TESTING.md#recording-evidence) in the task when updating project files. Record unverified criteria and their blockers. A read-only review reports this evidence in its findings.
+5. Update the design alongside any change to intended behavior. Use **Current build** and **Planned** labels in design sections that mix the two. Keep play instructions in the player guide and record the rationale for lasting choices in decision records.
+6. Mark the task done once its acceptance criteria are verified. For [time-budgeted work](docs/SCHEDULING.md#choose-the-run-type), continue the run across completed tasks. Publish player-facing docs with the implementation they describe. For a docs-only commit or pull request, verify descriptions of playable behavior and commands against the destination branch and what the change will include.
+
 ### Choose models and reviewers
 
 - The lead may use any model the runner makes available, including models from other providers. Use only providers the developer has enabled, and follow the [software approval rules](#software-access-and-approvals) before adding one. Share only what the assignment needs, under the [security and personal data rules](#security-and-personal-data).
 - For each assignment, consider which provider and model suit the job, and how much reasoning effort it needs. Weigh the task's difficulty and risk, the model's strengths and tool access, and the [available budget](#work-within-the-available-budget). Use lighter models and lower effort for routine work, and stronger ones where mistakes are costly or hard to detect.
 - Review consequential changes with a model from a different provider than the author's when one is available, to catch what the author may have missed. Small, low-risk edits do not need a separate review. Give the reviewer the requirements and the change, not the author's conclusions. The lead checks each finding before acting on it. If no other provider is available, say so and use the best reviewer there is.
 - Record the providers and models used for delegated work and reviews with the task's verification evidence.
-
-1. Find the task by ID, its file name in [docs/tasks/](docs/tasks/), and [claim it](docs/TASKS.md#ownership). For new project work, create a task with a clear outcome and observable acceptance criteria. Small fixes that do not change behavior, such as typos and broken links, need no task file. For a read-only review, use an existing task or identify the relevant design sections in the review.
-2. Read the relevant design and decision records. Use the task's verification commands and the baseline checks below where applicable.
-3. Implement within the task's scope, or review the implementation against the same criteria. Check the behavior through the normal player or developer workflow where practical.
-4. Record [verification evidence](docs/TESTING.md#recording-evidence) in the task when updating project files. Record unverified criteria and their blockers. A read-only review reports this evidence in its findings.
-5. Update the design alongside any change to intended behavior. Use **Current build** and **Planned** labels in design sections that mix the two. Keep play instructions in the player guide and record the rationale for lasting choices in decision records.
-6. Mark the task done once its acceptance criteria are verified. For [time-budgeted work](docs/SCHEDULING.md#choose-the-run-type), continue the run across completed tasks. Publish player-facing docs with the implementation they describe. For a docs-only commit or pull request, verify descriptions of playable behavior and commands against the destination branch and what the change will include.
 
 ### Work within the available budget
 

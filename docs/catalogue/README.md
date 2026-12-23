@@ -9,7 +9,7 @@ Use this optional index when one item has several uses, actions combine across s
 
 ## Find a scenario
 
-Start with the category that owns the outcome. Search this directory by item name and action to find other uses. Search the exact scenario ID in this directory and the task register for evidence. Read only the matching rows, related cases and relevant design sections.
+Start with the category that owns the outcome. Search this directory by item name and action to find other uses. Search the exact scenario ID in this directory and [the task files](../tasks/) for evidence. Read only the matching rows, related cases and relevant design sections.
 
 The design owns the intended rules. Tasks own verification steps, tested revisions and results. The catalogue connects them. IDs identify observable scenarios, independent of names used in code, saves or translations.
 

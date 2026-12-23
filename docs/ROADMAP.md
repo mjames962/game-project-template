@@ -1,6 +1,6 @@
 # Roadmap
 
-Use the roadmap to define milestone order and completion outcomes. The [game design](GAME_DESIGN.md) defines intended behavior. The [task register](TASKS.md) tracks work and verification.
+Use the roadmap to define milestone order and completion outcomes. The [game design](GAME_DESIGN.md) defines intended behavior. The [task files](tasks/) track work and verification, as [Tasks](TASKS.md) describes.
 
 When part of a milestone is playable, add a **Current build** note that links to its verification and calls out remaining criteria. Keep the completion criteria as the target for the milestone.
 
