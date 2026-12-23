@@ -9,7 +9,7 @@ Read this file at the start of any implementation or review. Use the table to fi
 | [Game design](docs/GAME_DESIGN.md) | Intended player experience or behavior affected by the work |
 | [Optional item and interaction catalogue](docs/catalogue/README.md) | Cross-system item uses, actions and related checks when the game uses a catalogue |
 | [Roadmap](docs/ROADMAP.md) | Milestone scope, sequencing, or completion criteria |
-| [Tasks](docs/TASKS.md) | Task scope, status, acceptance criteria, verification, or the template for adding a task |
+| [Tasks](docs/TASKS.md) and [task files](docs/tasks/) | Task ownership, scope, status, acceptance criteria, verification, or the template for adding a task |
 | [Testing](docs/TESTING.md) | Which shared checks to run and what each kind of verification establishes |
 | [Decision records](docs/decisions/) | The rationale or constraints behind a lasting choice |
 | This file | Repository workflow and verification commands |
@@ -33,7 +33,7 @@ For game work with independent assignments, delegate by default and run assignme
 - Review consequential changes with a model from a different provider than the author's when one is available, to catch what the author may have missed. Small, low-risk edits do not need a separate review. Give the reviewer the requirements and the change, not the author's conclusions. The lead checks each finding before acting on it. If no other provider is available, say so and use the best reviewer there is.
 - Record the providers and models used for delegated work and reviews with the task's verification evidence.
 
-1. Find the task by ID. For new project work, create a task with a clear outcome and observable acceptance criteria. For a read-only review, use an existing task or identify the relevant design sections in the review.
+1. Find the task by ID, its file name in [docs/tasks/](docs/tasks/), and [claim it](docs/TASKS.md#ownership). For new project work, create a task with a clear outcome and observable acceptance criteria. For a read-only review, use an existing task or identify the relevant design sections in the review.
 2. Read the relevant design and decision records. Use the task's verification commands and the baseline checks below where applicable.
 3. Implement within the task's scope, or review the implementation against the same criteria. Check the behavior through the normal player or developer workflow where practical.
 4. Record [verification evidence](docs/TESTING.md#recording-evidence) in the task when updating project files. Record unverified criteria and their blockers. A read-only review reports this evidence in its findings.
@@ -60,7 +60,7 @@ Git is part of the expected [project toolchain](#software-access-and-approvals) 
 - Stage only the files and hunks that belong to the commit. Use `git add -p` when a file contains both in-scope and unrelated edits. Leave unrelated work and existing staged changes intact.
 - Before committing, review `git diff --cached` to confirm the staged content matches the intended scope. Run `git diff --cached --check` for whitespace errors.
 - Verify that the proposed commit works with the destination branch and any earlier commits it depends on. Check that referenced files, documentation links and required changes are present in that combined revision. For behavior changes, verify from that revision when unrelated local edits could affect the result.
-- Give each test pass a stable, descriptive ID tied to its task, such as `GAME-014-pass-02-short-dash`. Keep code variants on separate branches or in separate worktrees when they need to coexist. Give asset variants distinct paths or revision IDs and record which variant the scene or build uses.
+- Give each test pass a stable, descriptive ID tied to its task, such as `player-dash-pass-02-short`. Keep code variants on separate branches or in separate worktrees when they need to coexist. Give asset variants distinct paths or revision IDs and record which variant the scene or build uses.
 - For local testing, keep the latest verified playable build and the previous verified build by default. Preserve any additional baselines explicitly selected for comparison. Verify a replacement before retiring older builds. Follow the [retention and cleanup guidance](docs/TESTING.md#closing-and-retaining-test-passes) when rotating builds and periodically reviewing duplicate assets and installer archives.
 - In the owning [task record](docs/TASKS.md#adding-a-task), record each pass's baseline, what changed, and the exact code revision, asset revisions, or build tested. If a pass uses uncommitted edits, identify the worktree and the edits. Record how to run or select the pass, its results, and its status. Use the pass ID in feedback and handoffs.
 - Before running a comparison, record the question it should answer and what result would justify adopting the pass. Confirm the active build, rules, and asset versions that affect the test, and record what was actually used with the result. Keep relevant test conditions consistent across variants. If several changes are tested together, record which conclusions the comparison supports and which would need a separate test.
@@ -104,7 +104,7 @@ Prepare the candidate from the recorded revision using the documented production
 
 ## Steam development and release
 
-- Steam is the template default for digital storefronts. The developer can choose a different distribution plan or leave release unplanned. Record that choice in the [game design](docs/GAME_DESIGN.md#project-overview) and adapt the [release verification task](docs/TASKS.md#game-002--verify-storefront-release-readiness) accordingly.
+- Steam is the template default for digital storefronts. The developer can choose a different distribution plan or leave release unplanned. Record that choice in the [game design](docs/GAME_DESIGN.md#project-overview) and adapt the [release verification task](docs/tasks/storefront-release-readiness.md) accordingly.
 - For a Steam-targeted game, consult the [Steamworks API overview](https://partner.steamgames.com/doc/sdk/api) when a feature could use Steam services. Assess the fit against the agreed design and record meaningful integration decisions in the owning task or decision record. Confirm design changes with the developer before adding a Steam dependency or changing the player experience.
 - For Steam publishing and integration, check the project's Steam Distribution Agreement and applicable partner and SDK terms. Check the [Steam Subscriber Agreement](https://store.steampowered.com/subscriber_agreement/) for player-facing Steam interactions and the [Steam Web API Terms of Use](https://steamcommunity.com/dev/apiterms) if using that API. Ask the developer for access or clarification when terms are unavailable or unclear. Leave agreement acceptance to the authorized publisher.
 - For Steam release work, use Valve's current [store presence and build review checklist](https://partner.steamgames.com/doc/store/review_process) and record results and open items in the release verification task.

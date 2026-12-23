@@ -4,6 +4,14 @@ Use these entries to decide which changes to apply to an existing game. See [how
 
 ## Recent changes
 
+- Keep [one file per task](docs/TASKS.md) in `docs/tasks/`, named after its outcome, with an owner. Existing games can keep their current IDs as file names or leave completed records where they are; update links to any task you move.
+<!--
+One file per task. Status: Done.
+Acceptance: Separate files with named owners, optional GitHub issues, no shared index and working links.
+Verification: Checked relative links and headings; the only flag is the code-formatted placeholder in the
+catalogue guide. The catalogue validator passed. Claude Code made the change.
+-->
+
 <!--
 GAME-012 · Attribute template commits to the maintainer. Status: Done.
 Maintenance only; nothing to adopt. Rewrote main so 17 commits carry the

@@ -16,11 +16,11 @@ When part of a milestone is playable, add a **Current build** note that links to
 - The game responds to that interaction with a meaningful result.
 - The player reaches a clear end, continuation, or repeat point.
 
-**Tasks** — [GAME-001 · Build a playable core loop](TASKS.md#game-001--build-a-playable-core-loop)
+**Tasks** — [Build a playable core loop](tasks/playable-core-loop.md)
 
 ## Storefront release readiness
 
-Use the distribution plan recorded in the [game design](GAME_DESIGN.md#project-overview). If a release is planned, schedule [release verification](TASKS.md#game-002--verify-storefront-release-readiness) when a candidate for the chosen distribution method is available.
+Use the distribution plan recorded in the [game design](GAME_DESIGN.md#project-overview). If a release is planned, schedule [release verification](tasks/storefront-release-readiness.md) when a candidate for the chosen distribution method is available.
 
 ## Adding a milestone
 

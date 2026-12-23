@@ -50,7 +50,7 @@ Contents of the corresponding category file
 | GR02 | Use an empty watering can | Should the game suggest a refill location? | Open |
 ```
 
-For a verified row, replace the final cell with `Verified · [Task](../TASKS.md#actual-task-heading)` using a real task anchor. Include test links when useful. Keep each scenario on one line with four cells. Use words instead of vertical bars inside cells.
+For a verified row, replace the final cell with `Verified · [Task](../tasks/actual-task-name.md)` using a real task file. Include test links when useful. Keep each scenario on one line with four cells. Use words instead of vertical bars inside cells.
 
 ## Check edits
 
