@@ -4,6 +4,14 @@ Use these entries to decide which changes to apply to an existing game. See [how
 
 ## Recent changes
 
+<!--
+GAME-012 · Attribute template commits to the maintainer. Status: Done.
+Maintenance only; nothing to adopt. Rewrote main so 17 commits carry the
+maintainer's GitHub identity and a Codex co-author line. Trees, dates and
+subjects matched the originals, and cited hashes were updated. Claude Code
+performed the rewrite.
+-->
+
 - [Choose providers, models and reviewers](AGENTS.md#choose-models-and-reviewers) to suit each assignment, with cross-provider review of consequential changes where available.
 <!--
 GAME-014 · Model and reviewer selection. Status: Done.
@@ -19,6 +27,22 @@ Verification: Reviewed the guidance against this repository's configuration and 
 -->
 
 - [Keep commits focused and self-contained](AGENTS.md#version-control-and-test-passes) by staging only the intended edits, reviewing the staged diff, and checking links and dependencies against the destination revision.
+<!--
+GAME-011 · Keep commits focused and self-contained. Status: Done.
+Acceptance: Cover staging only intended files and hunks, reviewing the staged
+diff, and checking links and dependencies on the intended base.
+Verification: Reviewed the instructions on main at 3ec3b16. Walked through a
+mixed-edit file and a link to an uncommitted change. Checked the staged diff and
+its whitespace. Codex assisted with internal documentation.
+-->
+<!--
+GAME-010 · Clarify decision timing for unattended work. Status: Done.
+Acceptance: Require the return date, time and zone in the task, handoff and
+prompts, and defer only decisions requiring the developer while other work goes on.
+Verification: Reviewed the edits on main at fc151c0. Walked through routine tuning,
+an unresolved design choice and a report due before the developer returns.
+git diff --check passed. Codex assisted with drafting and verification.
+-->
 
 - Record [Git as a permanent toolchain component](AGENTS.md#version-control-and-test-passes). When adopting this guidance, confirm the developer's approval for the receiving project.
 <!--

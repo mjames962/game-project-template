@@ -53,28 +53,6 @@ Use this starter task when a release is planned. The criteria below apply to Ste
 
 **Verification** — Pending an authorized release candidate.
 
-## GAME-010 · Clarify decision timing for unattended work
-
-- **Status** — Done
-- **Scope** — Clarify the [return-time rules](../AGENTS.md#defer-decisions-until-the-developer-returns) and scheduled task records.
-- [x] Require the specified return date, time and named zone in the task, handoff and every prompt. Preserve the run's hard stop independently of the return time.
-- [x] Make routine decisions within scope, defer only decisions requiring the developer, and continue independent work while preserving approval requirements and immediate incident reporting.
-- **Verification** — Reviewed the documentation edits on main `fc151c0`. Confirmed identical return-time rules across the template and game and inspected the scheduled-work blocks and approval references. Walked through routine tuning, an unresolved design choice with independent work available, and a report due before the developer returns. `git diff --check` passed for the documentation edits. Codex assisted with drafting and verification of the internal guidance.
-
-## GAME-011 · Keep commits focused and self-contained
-
-- **Status** — Done
-- **Scope** — Add practical [commit guidance](../AGENTS.md#version-control-and-test-passes) for mixed worktrees and destination branches.
-- **Acceptance** — Document staging only intended files and hunks, reviewing the staged diff, and checking links and dependencies on the intended base.
-- **Verification** — Reviewed the new instructions on template main at `3ec3b16`. Walked through a file containing unrelated edits and a documentation link pointing to an uncommitted change. Checked the staged diff and its whitespace. Codex assisted with internal documentation.
-
-## GAME-012 · Attribute commits to the maintainer
-
-- **Status** — Done
-- **Scope** — At the developer's request, rewrite `main` so commits link to their GitHub account under their username and private address.
-- **Acceptance** — Rewritten commits carry that identity and a Codex co-author line, file contents are unchanged, and cited hashes are updated.
-- **Verification** — Compared trees, dates and subjects of the 17 rewritten commits with the originals (identical) and updated the hashes cited in this file and the changelog. Claude Code performed the rewrite.
-
 ## Adding a task
 
 Copy this block. Use criteria that someone can check through a test, a playthrough, or inspection of the deliverable.
