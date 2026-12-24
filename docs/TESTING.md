@@ -18,6 +18,16 @@ Run the task's required checks and the tests relevant to the change, including b
 
 For example, a documentation link fix calls for a link check. A change to shared input handling calls for checks of the gameplay actions and menus that depend on it.
 
+## Hidden information
+
+Use this when a multiplayer game keeps information from some players, such as roles, hands or unseen positions. Record who may know what, and when, in the [game design](GAME_DESIGN.md).
+
+Run a session with a recipient who should have the information and one who should not. Inspect what each client receives or stores, not only what it displays. Include indirect clues such as identifiers, counts, sounds and message timing. Cover joining late, reconnecting, spectating and the point where information is revealed, where the game supports them. Check logs, replays and debug tools in player builds too. If a player hosts the game, record what the host can access.
+
+## Tool versions
+
+Record the exact versions of the engine, plugins and build tools where the [project setup](../AGENTS.md#project-commands) is described. Upgrade them in a separate task. Before upgrading, read the release notes, keep a verified build and isolate the change in a branch or worktree. Afterwards, rebuild, run the affected checks and test loading older saves and settings. Follow the [software approval rules](../AGENTS.md#software-access-and-approvals) for new versions.
+
 ## Whitebox playtesting
 
 Use a rough playable scene, level, or prototype to evaluate questions about layout, pacing, or mechanics before investing in final content. In the owning task, record the question, what would justify adopting the change, the baseline and pass ID, how to run the pass, and what you observed.

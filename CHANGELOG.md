@@ -4,6 +4,12 @@ Use these entries to decide which changes to apply to an existing game. See [how
 
 ## Recent changes
 
+- Add rules for [what to commit](AGENTS.md#version-control-and-test-passes), including `.gitignore` and `.gitattributes`. Existing games should check line ending changes before applying them to tracked files.
+
+- [Pin tool versions](docs/TESTING.md#tool-versions) and upgrade them as separate, verified tasks.
+
+- Protect [hidden information](docs/TESTING.md#hidden-information) in multiplayer games and check what each recipient receives. Games with their own procedure can keep it.
+
 - Add optional [3D asset](docs/3D_ASSETS.md) and [2D art](docs/2D_ART.md) conventions covering project choices and asset checks, with budgets for 3D. Games should copy the files they need and their rows in AGENTS.md, keeping any conventions they have already recorded.
 
 - Add rules for [editing and storing binary files](AGENTS.md#asset-sources-and-exports). They apply to all games, including audio files.
