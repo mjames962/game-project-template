@@ -4,6 +4,10 @@ Use these entries to decide which changes to apply to an existing game. See [how
 
 ## Recent changes
 
+- Add optional [3D asset](docs/3D_ASSETS.md) and [2D art](docs/2D_ART.md) conventions covering project choices and asset checks, with budgets for 3D. Games should copy the files they need and their rows in AGENTS.md, keeping any conventions they have already recorded.
+
+- Add rules for [editing and storing binary files](AGENTS.md#asset-sources-and-exports). They apply to all games, including audio files.
+
 - [Check provider and model budget](docs/SCHEDULING.md) before scheduling a run or delegating part of it, and put a time limit on waiting for delegated work to start. Add both rules to the scheduling guidance.
 
 - Add guidance on [organizing files](AGENTS.md#organizing-files) for any engine or toolchain. Feature and trial notes go in `docs/features/`. Existing games can move their notes, or record where they keep them.

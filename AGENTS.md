@@ -8,6 +8,8 @@ Read this file at the start of any implementation or review. Use the table to fi
 | --- | --- |
 | [Game design](docs/GAME_DESIGN.md) | Intended player experience or behavior affected by the work |
 | [Optional item and interaction catalogue](docs/catalogue/README.md) | Cross-system item uses, actions and related checks when the game uses a catalogue |
+| [3D assets](docs/3D_ASSETS.md) | Models, rigs, animations and their textures, when the game uses 3D assets |
+| [2D art](docs/2D_ART.md) | Sprites, tiles, backgrounds, UI art and 2D animation, when the game uses 2D art |
 | [Roadmap](docs/ROADMAP.md) | Milestone scope, sequencing, or completion criteria |
 | [Tasks](docs/TASKS.md) and [task files](docs/tasks/) | Task ownership, scope, status, acceptance criteria, verification, or the template for adding a task |
 | [Testing](docs/TESTING.md) | Which shared checks to run, what verification establishes, and how to compare test passes and retain builds |
@@ -82,6 +84,8 @@ Git is part of the expected [project toolchain](#software-access-and-approvals) 
 ## Asset sources and exports
 
 When creating or updating an exported asset, record the editable source and revision, the export command or settings, and the imported file or resource the game actually loads. After re-exporting, verify the updated asset through the relevant scene or normal game entry point.
+
+Binary files such as art, models and audio usually cannot be merged. Record who is editing a source file in its [task](docs/TASKS.md#ownership) before changing it. Choose storage for large binary files before committing them, since moving them out of Git history later means rewriting it. Record the choice in a [decision record](docs/decisions/). Git LFS and other storage tools need [approval](#software-access-and-approvals) first.
 
 ## Localization
 
