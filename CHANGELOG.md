@@ -4,6 +4,8 @@ Use these entries to decide which changes to apply to an existing game. See [how
 
 ## Recent changes
 
+- Add asset checks for common mistakes to the [3D asset](docs/3D_ASSETS.md#check-an-asset) and [2D art](docs/2D_ART.md#check-an-asset) guidance, and a [3D performance](docs/3D_ASSETS.md#performance) section. Existing games can add them to the files they already have, keeping their recorded conventions.
+
 - Add rules for [what to commit](AGENTS.md#version-control-and-test-passes), including `.gitignore` and `.gitattributes`. Existing games should check line ending changes before applying them to tracked files.
 
 - [Pin tool versions](docs/TESTING.md#tool-versions) and upgrade them as separate, verified tasks.
