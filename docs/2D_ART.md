@@ -29,6 +29,11 @@ To check the display settings, import a test image with one-pixel lines, soft tr
 
 Apply the checks that fit the asset.
 
+- Look at the result. A successful script or export does not show that the art looks right. View it at gameplay size, and play animations or inspect frame sequences.
+- Make fixes in the editable source or generation script, so the next export keeps them.
+- Before making a batch, take one representative asset through to the game.
+- After a re-export, check that references, animation events and pivots still work, especially after renaming files, layers or animations.
+
 **Before export**
 
 - Dimensions and pixel density match the project conventions.
